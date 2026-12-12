@@ -18,7 +18,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_73a37694a2a08cdada629ac9b186ca85 {
+                #map_fb234777d788e625a97b4086b746c8b7 {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -258,22 +258,18 @@
         
     <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
-    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-locatecontrol/0.66.2/L.Control.Locate.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-locatecontrol/0.66.2/L.Control.Locate.min.css"/>
 </head>
 <body>
     
     
 <div id="lgd">
  <div class="t">Desain teras kontur — DTM LiDAR (beda tinggi ≤ 1 m)</div>
- <div><b>JB1</b>: 1274 utama / 1756 sisip. 316,9 km. 37.104 pokok. beda tinggi maks 0,95 m</div><div><b>LJ2</b>: 298 utama / 348 sisip. 54,8 km. 6.340 pokok. beda tinggi maks 0,95 m</div>
+ <div><b>JB1</b>: 1274 utama / 1756 sisip; 316,9 km; 37.104 pokok; beda tinggi maks 0,95 m</div><div><b>LJ2</b>: 298 utama / 348 sisip; 54,8 km; 6.340 pokok; beda tinggi maks 0,95 m</div>
  <hr>
  <div><span class="ln" style="background:#1f4eb4"></span>Lintasan teras utama</div>
  <div><span class="ln" style="background:#e31a1c"></span>Lintasan teras sisip</div>
- <div><span class="dot"></span>Titik tanam <i>(zoom ≥ 15)</i></div>
- <div><span class="sw" style="background:#a6dba0;border:1px solid #1b7837"></span>Buffer kanopi 4,1 m <i>(zoom ≥ 15)</i></div>
+ <div><span class="dot"></span>Titik tanam <i>(zoom ≥ 17)</i></div>
+ <div><span class="sw" style="background:#a6dba0;border:1px solid #1b7837"></span>Buffer kanopi 4,1 m <i>(zoom ≥ 17)</i></div>
  <div><span class="ln" style="background:#08519c"></span>Aliran D8 (tebal = orde Strahler)</div>
  <div><span class="sw" style="background:#9ecae1"></span>Buffer aliran 2 m</div>
  <hr>
@@ -284,7 +280,7 @@
  <div><span class="sw" style="background:#fee08b"></span>0–14 % : Non Terrace</div><div><span class="sw" style="background:#1a9850"></span>14–41 % : Terrace</div><div><span class="sw" style="background:#d73027"></span>> 41 % : Conservation Area</div><div class="sm">JB1: Non Terrace 1.432,7 ha · Terrace 413,9 ha · Conservation Area 4,6 ha</div><div class="sm">LJ2: Non Terrace 791,4 ha · Terrace 89,0 ha · Conservation Area 0,6 ha</div>
 </div>
 <style>
-#lgd {position:absolute; bottom:22px; left:10px; z-index:1000; background:rgba(255,255,255,.92);
+#lgd {position:absolute; bottom:24px; right:10px; z-index:1000; background:rgba(255,255,255,.92);
   padding:8px 10px; border-radius:6px; font:12px/1.45 sans-serif; max-width:330px; box-shadow:0 1px 5px rgba(0,0,0,.4)}
 #lgd .t {font-weight:bold; font-size:13px; margin-bottom:3px} #lgd .t2 {font-weight:bold; margin-top:4px}
 #lgd .sm {font-size:11px; color:#333}
@@ -297,14 +293,14 @@
 @media (max-width:700px) { #lgd {display:none} }
 </style>
     
-            <div class="folium-map" id="map_73a37694a2a08cdada629ac9b186ca85" ></div>
+            <div class="folium-map" id="map_fb234777d788e625a97b4086b746c8b7" ></div>
         
 </body>
 <script>
     
     
-            var map_73a37694a2a08cdada629ac9b186ca85 = L.map(
-                "map_73a37694a2a08cdada629ac9b186ca85",
+            var map_fb234777d788e625a97b4086b746c8b7 = L.map(
+                "map_fb234777d788e625a97b4086b746c8b7",
                 {
                     center: [1.1492860753506398, 116.8151327313705],
                     crs: L.CRS.EPSG3857,
@@ -313,9 +309,9 @@
   "zoomControl": true,
   "preferCanvas": true,
   "drawControl": false,
-  "measureControl": true,
-  "fullscreenControl": true,
-  "locateControl": true,
+  "measureControl": false,
+  "fullscreenControl": false,
+  "locateControl": false,
   "attributionControl": true,
   "drawExport": false,
   "layersControl": true,
@@ -323,18 +319,54 @@
 
                 }
             );
-            L.control.scale().addTo(map_73a37694a2a08cdada629ac9b186ca85);
+            L.control.scale().addTo(map_fb234777d788e625a97b4086b746c8b7);
 
             
 
         
     
-            var tile_layer_c6105f9e5799231ec440e8acbb1ce4ef = L.tileLayer(
+            map_fb234777d788e625a97b4086b746c8b7.fitBounds(
+                [[1.1492860753506398, 116.8151327313705], [1.1492860753506398, 116.8151327313705]],
+                {"maxZoom": 13}
+            );
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_fb234777d788e625a97b4086b746c8b7);
+        
+    
+            var tile_layer_ee106d8b9e37c69ffd0d7a2b7d85aa73 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 21,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Esri, Maxar, Earthstar Geographics",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ee106d8b9e37c69ffd0d7a2b7d85aa73.addTo(map_fb234777d788e625a97b4086b746c8b7);
+        
+    
+            var tile_layer_26ddc0059c74ca5b05ac308b9490f7b0 = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
   "maxZoom": 21,
-  "maxNativeZoom": 21,
+  "maxNativeZoom": 19,
   "noWrap": false,
   "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
   "subdomains": "abc",
@@ -346,86 +378,14 @@
             );
         
     
-            tile_layer_c6105f9e5799231ec440e8acbb1ce4ef.addTo(map_73a37694a2a08cdada629ac9b186ca85);
-        
-    
-            L.control.fullscreen(
-                {
-  "position": "topleft",
-  "title": "Full Screen",
-  "titleCancel": "Exit Full Screen",
-  "forceSeparateButton": false,
-}
-            ).addTo(map_73a37694a2a08cdada629ac9b186ca85);
-        
-    
-            var measure_control_417729ecf8305cc8136a932781f0aede = new L.Control.Measure(
-                {
-  "position": "bottomleft",
-  "primaryLengthUnit": "meters",
-  "secondaryLengthUnit": "miles",
-  "primaryAreaUnit": "sqmeters",
-  "secondaryAreaUnit": "acres",
-});
-            map_73a37694a2a08cdada629ac9b186ca85.addControl(measure_control_417729ecf8305cc8136a932781f0aede);
-
-            // Workaround for using this plugin with Leaflet>=1.8.0
-            // https://github.com/ljagis/leaflet-measure/issues/171
-            L.Control.Measure.include({
-                _setCaptureMarkerIcon: function () {
-                    // disable autopan
-                    this._captureMarker.options.autoPanOnFocus = false;
-                    // default function
-                    this._captureMarker.setIcon(
-                        L.divIcon({
-                            iconSize: this._map.getSize().multiplyBy(2)
-                        })
-                    );
-                },
-            });
-
-        
-    
-            var locate_control_139505fcef1ad163b0dabd0d946a98c0 = L.control.locate(
-                {}
-            ).addTo(map_73a37694a2a08cdada629ac9b186ca85);
-            
-        
-    
-            map_73a37694a2a08cdada629ac9b186ca85.fitBounds(
-                [[1.1492860753506398, 116.8151327313705], [1.1492860753506398, 116.8151327313705]],
-                {"maxZoom": 13}
-            );
-        
-    
-            var tile_layer_0db1c00462e41f5c15e28abbc774ca92 = L.tileLayer(
-                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+            var tile_layer_195ea9e74f4c682780355510e4dbd45f = L.tileLayer(
+                "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
-  "maxZoom": 24,
-  "maxNativeZoom": 24,
-  "noWrap": false,
-  "attribution": "Esri",
-  "subdomains": "abc",
-  "detectRetina": false,
-  "tms": false,
-  "opacity": 1,
-}
-
-            );
-        
-    
-            tile_layer_0db1c00462e41f5c15e28abbc774ca92.addTo(map_73a37694a2a08cdada629ac9b186ca85);
-        
-    
-            var tile_layer_9e1a72c5ddc20e5f446b6d6c484a0d72 = L.tileLayer(
-                "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
-                {
-  "minZoom": 0,
-  "maxZoom": 17,
+  "maxZoom": 21,
   "maxNativeZoom": 17,
   "noWrap": false,
-  "attribution": "Map data: (C) OpenStreetMap contributors, SRTM | Map style: (C) OpenTopoMap (CC-BY-SA)",
+  "attribution": "\u00a9 OpenStreetMap contributors, SRTM | \u00a9 OpenTopoMap (CC-BY-SA)",
   "subdomains": "abc",
   "detectRetina": false,
   "tms": false,
@@ -435,7 +395,7 @@
             );
         
     
-            var tile_layer_d5cfe4467b159d64aa99aacdb607c7ee = L.tileLayer(
+            var tile_layer_88c34e658252946a1fd62c87efe84b99 = L.tileLayer(
                 "tiles/elevasi/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -448,15 +408,25 @@
   "tms": false,
   "opacity": 0.85,
   "minNativeZoom": 11,
+  "bounds": [
+[
+1.0854060253771791,
+116.77203094472858,
+],
+[
+1.2131617781054107,
+116.85823181756706,
+],
+],
 }
 
             );
         
     
-            tile_layer_d5cfe4467b159d64aa99aacdb607c7ee.addTo(map_73a37694a2a08cdada629ac9b186ca85);
+            tile_layer_88c34e658252946a1fd62c87efe84b99.addTo(map_fb234777d788e625a97b4086b746c8b7);
         
     
-            var tile_layer_76e2469b6f823df9b09e85696fffc03d = L.tileLayer(
+            var tile_layer_6dcb2bbc4c36384afabb193dbb284548 = L.tileLayer(
                 "tiles/lereng/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -469,26 +439,36 @@
   "tms": false,
   "opacity": 0.75,
   "minNativeZoom": 11,
+  "bounds": [
+[
+1.0854060253771791,
+116.77203094472858,
+],
+[
+1.2131617781054107,
+116.85823181756706,
+],
+],
 }
 
             );
         
     
-            var feature_group_0bd96bac031aface184ce0b30ac68c8d = L.featureGroup(
+            var feature_group_3afff9de36ce1e10dca32814d6945603 = L.featureGroup(
                 {
 }
             );
         
     
-            feature_group_0bd96bac031aface184ce0b30ac68c8d.addTo(map_73a37694a2a08cdada629ac9b186ca85);
+            feature_group_3afff9de36ce1e10dca32814d6945603.addTo(map_fb234777d788e625a97b4086b746c8b7);
         
     
 (function(){
-  var map = map_73a37694a2a08cdada629ac9b186ca85;
-  var grp = feature_group_0bd96bac031aface184ce0b30ac68c8d;
+  var map = map_fb234777d788e625a97b4086b746c8b7;
+  var grp = feature_group_3afff9de36ce1e10dca32814d6945603;
   var base = "data/JB1_";
   var rend = L.canvas({padding: 0.5});
-  var ZMIN_PTS = 15;
+  var ZMIN_PTS = 17;
   function num(v, d){ return (v === null || v === undefined) ? "-" : Number(v).toFixed(d).replace(".", ","); }
   var names = ["buffer_aliran", "aliran_d8", "buffer_kanopi", "lintasan", "titik_tanam"];
   Promise.all(names.map(function(n){ return fetch(base + n + ".geojson").then(function(r){ return r.json(); }); }))
@@ -511,34 +491,42 @@
             + p.n_segmen + " segmen<br>z " + num(p.z_min, 2) + "–" + num(p.z_max, 2) + " m, beda tinggi "
             + num(p.z_range, 2) + " m", {sticky: true}); }});
     var L_pts = L.geoJSON(d[4], {
-        pointToLayer: function(f, ll){ return L.circleMarker(ll, {renderer: rend, radius: 2.5, color: "#00441b",
-            weight: 0.8, fillColor: "#41ab5d", fillOpacity: 1}); },
+        pointToLayer: function(f, ll){ return L.circleMarker(ll, {renderer: rend, radius: 2, color: "#00441b",
+            weight: 0.6, fillColor: "#41ab5d", fillOpacity: 1}); },
         onEachFeature: function(f, l){ var p = f.properties;
           l.bindPopup("<b>Pokok " + p.no_pokok + "</b> — " + p.kode + " (" + p.jenis + ")<br>palm_id "
             + p.palm_id + "<br>elevasi " + num(p.z, 2) + " m"); }});
     grp.addLayer(L_baf); grp.addLayer(L_d8); grp.addLayer(L_lin);
     var detail = L.featureGroup([L_buf, L_pts]);
-    function upd(){ if (map.getZoom() >= ZMIN_PTS) { if (!grp.hasLayer(detail)) { grp.addLayer(detail); } }
-                    else if (grp.hasLayer(detail)) { grp.removeLayer(detail); } }
+    var lastR = null;
+    function upd(){
+      var z = map.getZoom();
+      if (z >= ZMIN_PTS) {
+        if (!grp.hasLayer(detail)) { grp.addLayer(detail); }
+        var r = z >= 20 ? 6 : (z >= 19 ? 4.5 : (z >= 18 ? 3 : 2));
+        if (r !== lastR) { L_pts.eachLayer(function(l){ l.setRadius(r); }); lastR = r; }
+        L_lin.bringToFront(); L_pts.bringToFront();
+      } else if (grp.hasLayer(detail)) { grp.removeLayer(detail); }
+    }
     map.on("zoomend", upd); upd();
   });
 })();
     
-            var feature_group_b71423fb3a705ad226bf6030767777ba = L.featureGroup(
+            var feature_group_52113c32b5400bfd4df539e1905aebd6 = L.featureGroup(
                 {
 }
             );
         
     
-            feature_group_b71423fb3a705ad226bf6030767777ba.addTo(map_73a37694a2a08cdada629ac9b186ca85);
+            feature_group_52113c32b5400bfd4df539e1905aebd6.addTo(map_fb234777d788e625a97b4086b746c8b7);
         
     
 (function(){
-  var map = map_73a37694a2a08cdada629ac9b186ca85;
-  var grp = feature_group_b71423fb3a705ad226bf6030767777ba;
+  var map = map_fb234777d788e625a97b4086b746c8b7;
+  var grp = feature_group_52113c32b5400bfd4df539e1905aebd6;
   var base = "data/LJ2_";
   var rend = L.canvas({padding: 0.5});
-  var ZMIN_PTS = 15;
+  var ZMIN_PTS = 17;
   function num(v, d){ return (v === null || v === undefined) ? "-" : Number(v).toFixed(d).replace(".", ","); }
   var names = ["buffer_aliran", "aliran_d8", "buffer_kanopi", "lintasan", "titik_tanam"];
   Promise.all(names.map(function(n){ return fetch(base + n + ".geojson").then(function(r){ return r.json(); }); }))
@@ -561,45 +549,53 @@
             + p.n_segmen + " segmen<br>z " + num(p.z_min, 2) + "–" + num(p.z_max, 2) + " m, beda tinggi "
             + num(p.z_range, 2) + " m", {sticky: true}); }});
     var L_pts = L.geoJSON(d[4], {
-        pointToLayer: function(f, ll){ return L.circleMarker(ll, {renderer: rend, radius: 2.5, color: "#00441b",
-            weight: 0.8, fillColor: "#41ab5d", fillOpacity: 1}); },
+        pointToLayer: function(f, ll){ return L.circleMarker(ll, {renderer: rend, radius: 2, color: "#00441b",
+            weight: 0.6, fillColor: "#41ab5d", fillOpacity: 1}); },
         onEachFeature: function(f, l){ var p = f.properties;
           l.bindPopup("<b>Pokok " + p.no_pokok + "</b> — " + p.kode + " (" + p.jenis + ")<br>palm_id "
             + p.palm_id + "<br>elevasi " + num(p.z, 2) + " m"); }});
     grp.addLayer(L_baf); grp.addLayer(L_d8); grp.addLayer(L_lin);
     var detail = L.featureGroup([L_buf, L_pts]);
-    function upd(){ if (map.getZoom() >= ZMIN_PTS) { if (!grp.hasLayer(detail)) { grp.addLayer(detail); } }
-                    else if (grp.hasLayer(detail)) { grp.removeLayer(detail); } }
+    var lastR = null;
+    function upd(){
+      var z = map.getZoom();
+      if (z >= ZMIN_PTS) {
+        if (!grp.hasLayer(detail)) { grp.addLayer(detail); }
+        var r = z >= 20 ? 6 : (z >= 19 ? 4.5 : (z >= 18 ? 3 : 2));
+        if (r !== lastR) { L_pts.eachLayer(function(l){ l.setRadius(r); }); lastR = r; }
+        L_lin.bringToFront(); L_pts.bringToFront();
+      } else if (grp.hasLayer(detail)) { grp.removeLayer(detail); }
+    }
     map.on("zoomend", upd); upd();
   });
 })();
     
-            var layer_control_b7706857adac9e8df32e9fe8ab3db8fc_layers = {
+            var layer_control_578e5f130d64cae722d7e29d08667aee_layers = {
                 base_layers : {
-                    "openstreetmap" : tile_layer_c6105f9e5799231ec440e8acbb1ce4ef,
+                    "Basemap: citra satelit (Esri)" : tile_layer_ee106d8b9e37c69ffd0d7a2b7d85aa73,
+                    "Basemap: OpenStreetMap" : tile_layer_26ddc0059c74ca5b05ac308b9490f7b0,
+                    "Basemap: OpenTopoMap" : tile_layer_195ea9e74f4c682780355510e4dbd45f,
                 },
                 overlays :  {
-                    "Esri.WorldImagery" : tile_layer_0db1c00462e41f5c15e28abbc774ca92,
-                    "OpenTopoMap" : tile_layer_9e1a72c5ddc20e5f446b6d6c484a0d72,
-                    "Elevasi DTM LiDAR (JB1 \u0026 LJ2)" : tile_layer_d5cfe4467b159d64aa99aacdb607c7ee,
-                    "Kelas Lereng (slope %): Non Terrace / Terrace / Conservation (JB1 \u0026 LJ2)" : tile_layer_76e2469b6f823df9b09e85696fffc03d,
-                    "Teras Kontur JB1 \u2014 3030 lintasan (1274 utama / 1756 sisip), 37.104 pokok" : feature_group_0bd96bac031aface184ce0b30ac68c8d,
-                    "Teras Kontur LJ2 \u2014 646 lintasan (298 utama / 348 sisip), 6.340 pokok" : feature_group_b71423fb3a705ad226bf6030767777ba,
+                    "Elevasi DTM LiDAR (JB1 \u0026 LJ2)" : tile_layer_88c34e658252946a1fd62c87efe84b99,
+                    "Kelas Lereng (slope %): Non Terrace / Terrace / Conservation (JB1 \u0026 LJ2)" : tile_layer_6dcb2bbc4c36384afabb193dbb284548,
+                    "Teras Kontur JB1 \u2014 3030 lintasan (1274 utama / 1756 sisip), 37.104 pokok" : feature_group_3afff9de36ce1e10dca32814d6945603,
+                    "Teras Kontur LJ2 \u2014 646 lintasan (298 utama / 348 sisip), 6.340 pokok" : feature_group_52113c32b5400bfd4df539e1905aebd6,
                 },
             };
-            let layer_control_b7706857adac9e8df32e9fe8ab3db8fc = L.control.layers(
-                layer_control_b7706857adac9e8df32e9fe8ab3db8fc_layers.base_layers,
-                layer_control_b7706857adac9e8df32e9fe8ab3db8fc_layers.overlays,
+            let layer_control_578e5f130d64cae722d7e29d08667aee = L.control.layers(
+                layer_control_578e5f130d64cae722d7e29d08667aee_layers.base_layers,
+                layer_control_578e5f130d64cae722d7e29d08667aee_layers.overlays,
                 {
   "position": "topright",
   "collapsed": false,
   "autoZIndex": true,
 }
-            ).addTo(map_73a37694a2a08cdada629ac9b186ca85);
+            ).addTo(map_fb234777d788e625a97b4086b746c8b7);
 
         
     
-            map_73a37694a2a08cdada629ac9b186ca85.fitBounds(
+            map_fb234777d788e625a97b4086b746c8b7.fitBounds(
                 [[1.0854053201806475, 116.77202542194306], [1.213166830520632, 116.85824004079794]],
                 {}
             );
