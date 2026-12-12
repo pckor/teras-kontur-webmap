@@ -1,6 +1,6 @@
-# Peta web teras kontur — JB1 Hamparan Atas & LJ2 Afd-13 Hamparan Bawah
+# web map teras kontur (JB1 & LJ2 Afd-13)
 
-Web Map Static (leafmap / Leaflet) untuk GitHub Page
+Web Map Static (leafmap / Leaflet) GitHub Page
 
 1. **Teras Kontur JB1**: lintasan teras utama (biru) & sisip (merah), titik tanam, buffer kanopi 4,1 m (poligon),
    aliran D8 (tebal = orde Strahler), buffer aliran 2 m (poligon).
