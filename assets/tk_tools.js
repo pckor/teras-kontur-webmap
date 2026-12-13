@@ -544,35 +544,39 @@
 
     // ------------------------------------------------------------------ halaman terlindungi password
     function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
-    TKX.checkPassword = function (pw) {
-      if (!CFG.pw) return Promise.resolve(true);
+    // verifikasi password: teks penanda terenkripsi AES-GCM (kunci PBKDF2 dari password) -> password tidak ada di situs
+    function verifyPw(pw, E, mark) {
+      if (!E) return Promise.resolve(true);
       if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("crypto"));
-      var E = CFG.pw;
       return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (km) {
         return crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(E.salt), iterations: E.iter, hash: "SHA-256"}, km, {name: "AES-GCM", length: 256}, false, ["decrypt"]); })
         .then(function (k) { return crypto.subtle.decrypt({name: "AES-GCM", iv: b64(E.iv)}, k, b64(E.ct)); })
-        .then(function (pt) { return new TextDecoder().decode(pt) === "tk-ok"; }, function () { return false; });
-    };
-    TKX.openProtected = function (url, label) {
-      var md = el("div", "tk-modal"); md.innerHTML = '<div class="tk-mbox" role="dialog" aria-modal="true"><div class="tkc-h"><span>&#128274;</span><b>Password diperlukan</b>' +
-        '<button type="button" class="tkc-x" title="Tutup">×</button></div><p>' + esc(String(label || url).replace(/^\W+/, "")) + '</p>' +
-        '<form><input type="password" class="tkp-i" placeholder="Password" aria-label="Password" autocomplete="off"><button type="submit">Buka</button></form>' +
+        .then(function (pt) { return new TextDecoder().decode(pt) === mark; }, function () { return false; }); }
+    TKX.checkPassword = function (pw) { return verifyPw(pw, CFG.pw, "tk-ok"); };
+    TKX.checkEditPassword = function (pw) { return verifyPw(pw, CFG.epw, "tk-edit-ok"); };
+    // pop-up password umum: "Need Password" + tombol "Open"
+    TKX.askPassword = function (o) {  // {title, label, check(pw)->Promise<bool>, fail, ok(pw)}
+      var md = el("div", "tk-modal"); md.innerHTML = '<div class="tk-mbox" role="dialog" aria-modal="true"><div class="tkc-h"><span>&#128274;</span><b class="tkp-ttl"></b>' +
+        '<button type="button" class="tkc-x" title="Tutup">×</button></div><p class="tkp-lb"></p>' +
+        '<form><input type="password" class="tkp-i" placeholder="Password" aria-label="Password" autocomplete="off"><button type="submit" class="tkp-go">Open</button></form>' +
         '<p class="tkp-m" role="alert"></p></div>';
+      md.querySelector(".tkp-ttl").textContent = o.title; md.querySelector(".tkp-lb").textContent = o.label || "";
       document.body.appendChild(md);
       var inp = md.querySelector(".tkp-i"), msg = md.querySelector(".tkp-m");
       function close() { md.remove(); }
       md.querySelector(".tkc-x").onclick = close; md.onclick = function (e) { if (e.target === md) close(); };
       md.querySelector("form").onsubmit = function (e) {
         e.preventDefault(); msg.textContent = "Memeriksa…"; var pw = inp.value;
-        TKX.checkPassword(pw).then(function (ok) {
-          if (!ok) { msg.textContent = "Password salah — link gagal dibuka."; inp.select(); return; }
-          try { sessionStorage.setItem("tk_pw", pw); } catch (x) {}
-          var w = window.open(url, "_blank");
-          if (!w) { msg.innerHTML = 'Password benar. <a href="' + url + '" target="_blank">Klik untuk membuka</a>'; return; }
-          close(); }, function () { msg.textContent = "Browser tidak mendukung pemeriksaan password (butuh https)."; });
-      };
+        o.check(pw).then(function (ok) { if (!ok) { msg.textContent = o.fail; inp.select(); return; } if (o.ok(pw, msg) !== false) close(); },
+          function () { msg.textContent = "Browser tidak mendukung pemeriksaan password (butuh https)."; }); };
       setTimeout(function () { inp.focus(); }, 30);
-    };
+      return md; };
+    TKX.openProtected = function (url, label) {
+      return TKX.askPassword({title: "Need Password (Don\u2019t ask KORSUES)", label: String(label || url).replace(/^\W+/, ""), check: TKX.checkPassword,
+        fail: "Password salah — link gagal dibuka.",
+        ok: function (pw, msg) { try { sessionStorage.setItem("tk_pw", pw); } catch (x) {}
+          var w = window.open(url, "_blank");
+          if (!w) { msg.innerHTML = 'Password benar. <a href="' + url + '" target="_blank">Klik untuk membuka</a>'; return false; } } }); };
 
     // ------------------------------------------------------------------ cetak & ekspor (rev 0.4)
     // Peta digambar ULANG di kanvas dalam UTM 50N (EPSG:32650) pada DPI pilihan: tile basemap/raster di-warp per tile,
@@ -1014,7 +1018,14 @@
     var edMod = null;
     function edLoad() { if (!edMod) edMod = import("./tk_edit.js?v=" + (CFG.version || "")).then(function (m) { return m.create(TK, TKX); });
       return edMod; }
-    function openEdit(mode) { edLoad().then(function (E) { E.open(mode); }).catch(function (e) { alert("Modul edit gagal dimuat: " + e.message); console.error(e); }); }
+    function openEditNow(mode) { edLoad().then(function (E) { E.open(mode); }).catch(function (e) { alert("Modul edit gagal dimuat: " + e.message); console.error(e); }); }
+    // alat Edit batas bukit dikunci password (rev 0.7); berlaku selama tab terbuka
+    function openEdit(mode) {
+      var ok = false; try { ok = sessionStorage.getItem("tk_epw_ok") === "1"; } catch (e) {}
+      if (mode !== "edit" || !CFG.epw || ok || (edMod && document.querySelector(".tke.show"))) { openEditNow(mode); return; }
+      TKX.askPassword({title: "Need Password", label: "Edit poligon batas bukit teras", check: TKX.checkEditPassword,
+        fail: "Password salah — editor tidak dibuka.",
+        ok: function () { try { sessionStorage.setItem("tk_epw_ok", "1"); } catch (e) {} openEditNow(mode); } }); }
     TKX.openEdit = openEdit; TKX.editModule = edLoad; TKX.tbOn = tbOn;
     try { if (LS && LS.getItem("tk_edit_v1")) edLoad().then(function (E) { E.applyStored(); }); } catch (e) {}
     // ------------------------------------------------------------------ lokasi saya (GPS) — rev 0.6, terutama untuk HP di lapangan
