@@ -1,0 +1,100 @@
+{
+ "stats": {
+  "JB1": {
+   "buffer_aliran": 53,
+   "aliran_d8": 1734,
+   "buffer_kanopi": 37133,
+   "lintasan": 3030,
+   "label_lintasan": 4101,
+   "titik_tanam": 37133,
+   "batas_bukit": 80,
+   "sambungan": 40,
+   "celah": 1601,
+   "celah_per_sebab": {
+    "0": 3,
+    "1": 426,
+    "2": 223,
+    "3": 267,
+    "4": 52,
+    "6": 157,
+    "7": 336,
+    "8": 134,
+    "9": 3
+   },
+   "kontur": 3834,
+   "label_kontur": 18182,
+   "kontur_km": 3699.3
+  },
+  "LJ2": {
+   "buffer_aliran": 28,
+   "aliran_d8": 1089,
+   "buffer_kanopi": 6328,
+   "lintasan": 646,
+   "label_lintasan": 843,
+   "titik_tanam": 6328,
+   "batas_bukit": 28,
+   "sambungan": 6,
+   "celah": 275,
+   "celah_per_sebab": {
+    "1": 89,
+    "2": 10,
+    "3": 72,
+    "4": 9,
+    "6": 27,
+    "7": 42,
+    "8": 26
+   },
+   "kontur": 1637,
+   "label_kontur": 5935,
+   "kontur_km": 1191.3
+  }
+ },
+ "ringkasan": {
+  "JB1": {
+   "lintasan_utama": 1274,
+   "lintasan_sisip": 1756,
+   "panjang_teras_km": 317.229,
+   "jumlah_pokok": 37133,
+   "z_range_maks_m": 0.954,
+   "pct_jarak_ok": 77.4,
+   "luas_zona_ha": 401.006,
+   "ruas_aliran": 1734,
+   "jumlah_batas_bukit_teras": 80,
+   "luas_bukit_teras_ha": 307.29,
+   "sph_bukit_teras": 109.3,
+   "sambungan_celah": 40,
+   "sambungan_celah_m": 325.7,
+   "kelas_lereng_ha": {
+    "Non Terrace": 1432.7,
+    "Terrace": 413.9,
+    "Conservation Area": 4.6
+   }
+  },
+  "LJ2": {
+   "lintasan_utama": 298,
+   "lintasan_sisip": 348,
+   "panjang_teras_km": 54.892,
+   "jumlah_pokok": 6328,
+   "z_range_maks_m": 0.95,
+   "pct_jarak_ok": 63.2,
+   "luas_zona_ha": 70.414,
+   "ruas_aliran": 1089,
+   "jumlah_batas_bukit_teras": 28,
+   "luas_bukit_teras_ha": 45.624,
+   "sph_bukit_teras": 114.2,
+   "sambungan_celah": 6,
+   "sambungan_celah_m": 47.5,
+   "kelas_lereng_ha": {
+    "Non Terrace": 791.4,
+    "Terrace": 89.0,
+    "Conservation Area": 0.6
+   }
+  }
+ },
+ "unduh": {
+  "JB1_teras_kontur_gpkg.zip": 35.4,
+  "JB1_teras_kontur_shp.zip": 35.0,
+  "LJ2_teras_kontur_gpkg.zip": 8.5,
+  "LJ2_teras_kontur_shp.zip": 8.4
+ }
+}
