@@ -3,7 +3,7 @@
   xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://www.opengis.net/wmts/1.0 http://schemas.opengis.net/wmts/1.0/wmtsGetCapabilities_response.xsd"
   version="1.0.0">
-  <ows:ServiceIdentification><ows:Title>Terrace Contour Mechanization (KLG &amp; RNA Team) — WMTS</ows:Title>
+  <ows:ServiceIdentification><ows:Title>Terrace Contour Design (© KLG &amp; RNA Team) — WMTS</ows:Title>
     <ows:ServiceType>OGC WMTS</ows:ServiceType><ows:ServiceTypeVersion>1.0.0</ows:ServiceTypeVersion></ows:ServiceIdentification>
   <ows:OperationsMetadata><ows:Operation name="GetCapabilities"><ows:DCP><ows:HTTP>
     <ows:Get xlink:href="https://pckor.github.io/teras-kontur-webmap/wmts/WMTSCapabilities.xml"><ows:Constraint name="GetEncoding"><ows:AllowedValues><ows:Value>RESTful</ows:Value></ows:AllowedValues></ows:Constraint></ows:Get>

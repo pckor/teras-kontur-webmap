@@ -1,4 +1,4 @@
-/* Terrace Contour Mechanization — alat tambahan peta web (rev 0.4)
+/* Terrace Contour Design — alat tambahan peta web (rev 0.5)
  * Alat ukur (jarak / luas / titik + snapping), cari BLOK, cetak & ekspor bergeoreferensi (PDF/PNG/JPG, UTM 50N),
  * kontur interval kecil dari tile DTM 1 m, tema & latar judul,
  * buka halaman terlindungi password, dan peluncur tampilan 3D / 2D (tk3d.js).
@@ -12,6 +12,17 @@
     function fmt(v, d) { return Number(v).toLocaleString("id-ID", {minimumFractionDigits: d, maximumFractionDigits: d}); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
     function stop(box) { L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box); }
+    // kartu bisa digeser (rev 0.5): seret judul kartu; posisi dibatasi di dalam induknya
+    TKX.draggable = function (card, handle) {
+      if (!card || !handle || card._drag) return; card._drag = true; handle.classList.add("tk-drag"); handle.title = handle.title || "Seret untuk memindahkan";
+      handle.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0 || e.target.closest("button, input, select, a")) return;
+        var par = card.offsetParent || document.body, pr = par.getBoundingClientRect(), cr = card.getBoundingClientRect(), dx = e.clientX - cr.left, dy = e.clientY - cr.top;
+        e.preventDefault(); handle.setPointerCapture && handle.setPointerCapture(e.pointerId); card.classList.add("tk-dragging");
+        function mv(ev) { var x = Math.max(0, Math.min(pr.width - cr.width, ev.clientX - pr.left - dx)), y = Math.max(0, Math.min(pr.height - 40, ev.clientY - pr.top - dy));
+          card.style.left = x + "px"; card.style.top = y + "px"; card.style.right = "auto"; card.style.bottom = "auto"; card.style.transform = "none"; }
+        function up() { handle.removeEventListener("pointermove", mv); handle.removeEventListener("pointerup", up); handle.removeEventListener("pointercancel", up); card.classList.remove("tk-dragging"); }
+        handle.addEventListener("pointermove", mv); handle.addEventListener("pointerup", up); handle.addEventListener("pointercancel", up); }); };
 
     // ------------------------------------------------------------------ proyeksi UTM (WGS84, Snyder) + DMS
     var A = 6378137.0, F = 1 / 298.257223563, E2 = F * (2 - F), EP2 = E2 / (1 - E2), K0 = 0.9996;
@@ -194,7 +205,7 @@
     TKX.snapOpt = {on: true, vtx: true, edge: true, tol: 12};
     try { var so = JSON.parse((LS && LS.getItem("tk_snap_v1")) || "null"); if (so) Object.keys(TKX.snapOpt).forEach(function (k) { if (typeof so[k] === typeof TKX.snapOpt[k]) TKX.snapOpt[k] = so[k]; }); } catch (e) {}
     TKX.saveSnap = function () { try { LS && LS.setItem("tk_snap_v1", JSON.stringify(TKX.snapOpt)); } catch (e) {} };
-    var SIDX = {}, SC = 25;
+    var SIDX = {}, SC = 25; TKX.snapReset = function () { SIDX = {}; };
     function snapIndex(site, key, data, tag) {
       var k = site + "/" + key + "/" + (tag || ""); if (SIDX[k] && SIDX[k].data === data) return SIDX[k];
       var V = {}, G = {}, filt = key === "kontur" ? TK.konFilter(site) : TK.FILTER[key];
@@ -350,13 +361,15 @@
     map.on("moveend", function () { clearTimeout(konTimer); konTimer = setTimeout(function () {
       CFG.sites.forEach(function (s) { if (TK.konGen(s.id) && TK.VL[s.id].kontur && TK.VL[s.id].kontur.on) TKX.konturSync(s.id); }); }, 250); });
     CFG.sites.forEach(function (s) { if (TK.konGen(s.id)) TK.refresh(s.id, "kontur"); });
-    TKX.contourTile = contourTile;
+    TKX.contourTile = contourTile; TKX.demTile = demTile; TKX.t1 = t1;
 
     // ------------------------------------------------------------------ toolbar kiri (ukur, cari, cetak, 3D)
     var SVG = {
       ruler: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 17 17 3l4 4L7 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2" stroke="currentColor" stroke-width="1.6"/></svg>',
       search: '<svg viewBox="0 0 24 24" width="19" height="19"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
       print: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+      select: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M5 3l12 8-5.2 1.1L15 19l-2.4 1-3.2-6.9L5 17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 1.6"/></svg>',
+      edit: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="2.5" y="18.5" width="3.5" height="3.5" fill="currentColor"/><rect x="17.5" y="2.5" width="3.5" height="3.5" fill="currentColor"/></svg>',
       cube: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
     };
     var TB = L.Control.extend({options: {position: "topleft"}, onAdd: function () {
@@ -364,7 +377,9 @@
       [["ruler", "Ukur jarak, luas, titik koordinat", function () { toggleMeasure(); }],
        ["search", "Cari BLOK (zoom ke blok)", function () { toggleFind(); }],
        ["print", "Cetak peta (layout kertas, skala, legenda)", function () { openPrint(); }],
-       ["cube", "Tampilan 3D / 2D (DTM + semua data)", function () { open3d(); }]].forEach(function (b) {
+       ["cube", "Tampilan 3D / 2D (DTM + semua data)", function () { open3d(); }],
+       ["select", "Pilih lintasan (1 atau lebih) lalu ekspor lintasan, titik tanam, kanopi", function () { openEdit("select"); }],
+       ["edit", "Edit poligon batas bukit teras (desain ulang lintasan, titik tanam, kanopi otomatis)", function () { openEdit("edit"); }]].forEach(function (b) {
         var a = el("a", "tk-tbb tk-tb-" + b[0], SVG[b[0]]); a.href = "#"; a.title = b[1]; a.setAttribute("role", "button"); a.setAttribute("aria-label", b[1]);
         a.onclick = function (e) { e.preventDefault(); b[2](); }; bar.appendChild(a); });
       return bar; }});
@@ -384,7 +399,7 @@
         '<div class="tkm-act"><button type="button" class="tkm-fin">Selesai</button><button type="button" class="tkm-undo">Hapus titik terakhir</button>' +
         '<button type="button" class="tkm-cancel">Batal</button></div><div class="tkm-list"></div>' +
         '<div class="tkm-foot"><button type="button" class="tkm-clear">Hapus semua hasil</button></div>';
-      map.getContainer().appendChild(mc);
+      map.getContainer().appendChild(mc); TKX.draggable(mc, mc.querySelector(".tkc-h"));
       snapUI(mc.querySelector(".tkm-snaph"), function () { if (map.hasLayer(snapMk)) map.removeLayer(snapMk); });
       mc.querySelector(".tkc-x").onclick = function () { setMode(null); mc.classList.remove("show"); tbOn("ruler", false); };
       mc.querySelectorAll("[data-m]").forEach(function (b) { b.onclick = function () { setMode(ms.mode === b.dataset.m ? null : b.dataset.m); }; });
@@ -464,7 +479,7 @@
           '<div class="tkf-r"><select class="tkf-f" title="Field">' + fields.map(function (f) { return '<option' + (f === "BLOK" ? " selected" : "") + '>' + esc(f) + '</option>'; }).join("") +
           '</select><input class="tkf-q" list="tkf-dl" placeholder="tulis BLOK, mis. A13R" autocomplete="off"><button type="button" class="tkf-go">Cari</button></div>' +
           '<datalist id="tkf-dl"></datalist><div class="tkf-res"></div>';
-        map.getContainer().appendChild(fc);
+        map.getContainer().appendChild(fc); TKX.draggable(fc, fc.querySelector(".tkc-h"));
         fc.querySelector(".tkc-x").onclick = closeFind;
         var fsel = fc.querySelector(".tkf-f"), q = fc.querySelector(".tkf-q");
         function fill() { loadBlok().then(function (arr) { var vals = {}; var f = fsel.value;
@@ -509,7 +524,7 @@
     TKX.theme = function () { return document.documentElement.getAttribute("data-tk-theme") || "default"; };
     (function () {
       var body = TK.panelBody; if (!body) return;
-      var det = TK.section(body, "Interface (Thema)", false);
+      var det = TK.section(body, "Interface (Theme)", false);
       THEMES.forEach(function (th) { var row = el("label", "tk-item tk-ind"); var r = el("input"); r.type = "radio"; r.name = "tk-theme"; r.value = th[0];
         r.onchange = function () { TKX.setTheme(th[0]); }; row.appendChild(r); row.appendChild(el("span", null, th[1])); det.appendChild(row); });
       // latar judul: transparan (default) .. putih
@@ -603,8 +618,8 @@
         '<datalist id="pp-sl">' + [500, 1000, 2000, 2500, 5000, 7500, 10000, 15000, 20000, 25000, 50000].map(function (s) { return '<option value="1:' + s + '">'; }).join("") + '</datalist>' +
         '<div class="pp-area"><span>Area</span><button type="button" data-a="view" class="on">Tampilan</button><button type="button" data-a="box">Gambar kotak</button>' +
         '<button type="button" data-a="poly">Gambar poligon</button></div><div class="pp-ah"></div>' +
-        '<label class="tk-f"><span>Judul</span><input class="pp-t" value="Terrace Contour Mechanization — ' + esc(tt) + '"></label>' +
-        '<label class="tk-f"><span>Subjudul</span><input class="pp-u" value="Desain lintasan teras kontur (KLG &amp; RNA Team)"></label>' +
+        '<label class="tk-f"><span>Judul</span><input class="pp-t" value="' + esc(CFG.title) + ' — ' + esc(tt) + '"></label>' +
+        '<label class="tk-f"><span>Subjudul</span><input class="pp-u" value="Desain lintasan teras kontur · © KLG &amp; RNA Team"></label>' +
         '<div class="pp-c"><label><input type="checkbox" class="pp-l" checked> Legenda</label><label><input type="checkbox" class="pp-b" checked> Skala batang</label>' +
         '<label><input type="checkbox" class="pp-n" checked> Panah utara</label><label><input type="checkbox" class="pp-h" checked> Judul &amp; logo</label>' +
         '<label><input type="checkbox" class="pp-gr" checked> Koordinat tepi</label><label><input type="checkbox" class="pp-gl"> Grid UTM</label>' +
@@ -613,7 +628,7 @@
         '<button type="button" data-f="jpg">JPG</button><button type="button" data-f="print">Cetak ke printer</button></div><div class="pp-st" role="status"></div>' +
         '<div class="tk-hint">Geser/zoom peta di pratinjau atau gambar area (kotak/poligon). Skala bisa diketik, mis. 1:7500. ' +
         'Hasil digambar ulang di UTM 50N (EPSG:32650): PDF memuat georeferensi (QGIS/ArcGIS/Avenza), PNG/JPG disertai world file + .prj.</div>';
-      document.body.appendChild(pc);
+      document.body.appendChild(pc); TKX.draggable(pc, pc.querySelector(".tkc-h"));
       pc.querySelector(".tkc-x").onclick = closePrint;
       pc.querySelectorAll(".pp-out button").forEach(function (b) { b.onclick = function () { doExport(b.dataset.f); }; });
       pc.querySelectorAll(".pp-area button").forEach(function (b) { b.onclick = function () { startArea(b.dataset.a); }; });
@@ -684,7 +699,8 @@
       else if (drawSt.type === "poly" && p.length >= 3) area = {type: "poly", ll: p.slice()};
       else return;
       drawSt = null; map.doubleClickZoom.enable(); map.getContainer().classList.remove("tk-measuring");
-      opt(".pp-ah").textContent = area.type === "box" ? "Area kotak siap." : "Area poligon siap (di luar poligon dikosongkan)."; drawArea(); layout(); }
+      opt(".pp-ah").textContent = area.type === "box" ? "Area kotak siap (hanya isi kotak yang dicetak)." : "Area poligon siap (hanya isi poligon yang dicetak)."; drawArea(); layout(); }
+    TKX.printAreaState = function () { return area; };
     TKX.printArea = function (type, ll) { area = {type: type, ll: ll}; drawSt = null; if (pc) { drawArea(); layout(); } };
     map.on("click", function (e) { if (!drawSt) return; var ll = [e.latlng.lat, e.latlng.lng]; drawSt.pts.push(ll);
       if (drawSt.type === "box" && drawSt.pts.length >= 2) finishArea(); else drawArea(); });
@@ -706,7 +722,7 @@
     function lat2y(lat, z) { var r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * Math.pow(2, z); }
     function x2lon(x, z) { return x / Math.pow(2, z) * 360 - 180; }
     function y2lat(y, z) { var n = Math.PI - 2 * Math.PI * y / Math.pow(2, z); return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))); }
-    function drawTiles(R, url, sub, minZ, maxZ, opacity, cors, llb, note, name) {
+    function drawTiles(R, url, sub, minZ, maxZ, opacity, cors, llb, note, name, have) {
       var lat = (llb[0][0] + llb[1][0]) / 2, z = Math.ceil(Math.log2(156543.03 * Math.cos(lat * Math.PI / 180) / R.res));
       z = Math.max(minZ || 1, Math.min(maxZ || 19, z));
       var x0, x1, y0, y1;
@@ -714,6 +730,7 @@
         if ((x1 - x0 + 1) * (y1 - y0 + 1) <= 400) break; }
       var jobs = [];
       for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) (function (x, y) {
+        if (have && (!have[z] || have[z].indexOf(x + "/" + y) < 0)) return;  // tile raster yang tidak ada tidak diminta
         var s = sub ? sub[Math.abs(x + y) % sub.length] : "a";
         jobs.push(loadImg(url.replace("{z}", z).replace("{x}", x).replace("{y}", y).replace("{s}", s), cors).then(function (im) { return {x: x, y: y, im: im}; })); })(x, y);
       return Promise.all(jobs).then(function (arr) { var ctx = R.ctx, fail = 0, ok = 0;
@@ -754,6 +771,10 @@
             w.data.features.forEach(function (f) { if (!f.geometry || (filt && !filt(f))) return; var bb = fbbox(f);
               if (bb[2] < R.llb[0][1] || bb[0] > R.llb[1][1] || bb[3] < R.llb[0][0] || bb[1] > R.llb[1][0]) return;
               var st = casing ? TK.casingSty(w.key, f, S) : TK.sty(w.key, f, S);
+              if (w.key === "kanopi") { var c0 = f.geometry.coordinates, p0 = R.xy(c0[1], c0[0]);
+                ctx.beginPath(); ctx.arc(p0[0], p0[1], TK.CFG.kanopiR / R.res, 0, 2 * Math.PI);
+                if (st.fill && st.fillOpacity > 0) { ctx.fillStyle = rgba(st.fillColor, st.fillOpacity); ctx.fill(); }
+                if (st.stroke !== false && st.weight > 0) { ctx.lineWidth = st.weight * k; ctx.strokeStyle = rgba(st.color, st.opacity); ctx.setLineDash([]); ctx.stroke(); } return; }
               if (w.key === "titik") { var c = f.geometry.coordinates, p = R.xy(c[1], c[0]), r = Math.max(0.5, S.size * zfe) * k;
                 ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 2 * Math.PI);
                 if (st.fill !== false) { ctx.fillStyle = rgba(st.fillColor, st.fillOpacity); ctx.fill(); }
@@ -775,25 +796,22 @@
         var p2 = R.xy(q[0], q[1]); ctx.font = "700 " + 11 * k + "px Arial"; var tw = ctx.measureText(t).width;
         ctx.fillStyle = "rgba(0,0,0,.78)"; ctx.fillRect(p2[0] + 6 * k, p2[1] - 9 * k, tw + 8 * k, 16 * k); ctx.fillStyle = "#fff"; ctx.textBaseline = "middle"; ctx.fillText(t, p2[0] + 10 * k, p2[1] - 1 * k); });
       ctx.restore(); }
-    function drawLabels(R, ws) {
+    function drawLabels(R, ws) {  // label SEMUA layer (rev 0.5) memakai mesin & pengaturan yang sama dengan peta
       var ze = eqZoom(R), k = R.k, jobs = [], r = [R.fx, R.fy, R.fx + R.fw, R.fy + R.fh];
-      ws.forEach(function (w) { if (!w.data) return; var v = TK.VL[w.site][w.key];
+      ws.forEach(function (w) { if (!w.data) return; var o = TK.LBL[w.site][w.key];
+        if (!o || !o.field || !TK.lblOn(w.site, w.key) || ze < o.minZoom - 1) return;
         var filt = w.key === "kontur" ? TK.konFilter(w.site) : TK.FILTER[w.key];
-        if (w.key === "blok") { var o = TK.LBL[w.site].blok; if (!o.on || !o.field || ze < o.minZoom - 1) return;
-          w.data.features.forEach(function (f) { var bb = fbbox(f); if (bb[2] < R.llb[0][1] || bb[0] > R.llb[1][1] || bb[3] < R.llb[0][0] || bb[1] > R.llb[1][0]) return;
-            var p = f.properties, lines = TK.lblLines(o, p); if (!lines.length) return; var g = f.geometry, rings = [];
-            (g.type === "Polygon" ? [g.coordinates] : g.coordinates).forEach(function (pl) { pl.forEach(function (rg) { rings.push(rg.map(function (c) { return R.xy(c[1], c[0]); })); }); });
-            jobs.push({type: "poly", rings: rings, anchor: p._lx !== undefined ? R.xy(p._ly, p._lx) : null, lines: lines, o: o, color: o.color, follow: true, pr: 0}); });
-          return; }
-        if (TK.ZKEYS.indexOf(w.key) < 0 || !v.lab) return; var oz = TK.LBL[w.site][w.key]; if (ze < oz.minZoom - 1) return;
-        var col = TK.zColor(w.site, w.key, oz);
         w.data.features.forEach(function (f) { if (!f.geometry || (filt && !filt(f))) return; var bb = fbbox(f);
           if (bb[2] < R.llb[0][1] || bb[0] > R.llb[1][1] || bb[3] < R.llb[0][0] || bb[1] > R.llb[1][0]) return;
-          var p = f.properties, val = w.key === "kontur" ? p.elev : p.elev_acuan; if (val === undefined || val === null) return;
-          var minor = w.key === "kontur" && !TK.isMajor(p); if (minor && ze < oz.minorZoom - 1) return;
-          var g = f.geometry, ls = g.type === "LineString" ? [g.coordinates] : g.coordinates, parts = [];
-          ls.forEach(function (l) { TK.LE.clipLine(l.map(function (c) { return R.xy(c[1], c[0]); }), r).forEach(function (x) { parts.push(x); }); });
-          if (parts.length) jobs.push({type: "line", parts: parts, text: TK.ztext(oz, val), o: oz, color: col, pr: minor ? 3 : (w.key === "kontur" ? 2 : 1)}); }); });
+          var p = f.properties, g = f.geometry, geo;
+          if (w.key === "kontur" && !TK.isMajor(p) && ze < o.minorZoom - 1) return;
+          if (g.type === "Point") { var c = R.xy(g.coordinates[1], g.coordinates[0]);
+            geo = {pt: c, rad: w.key === "kanopi" ? TK.CFG.kanopiR / R.res : Math.max(0.5, TK.SYM[w.site].titik.size) * k}; }
+          else { var rings = [], cs = g.type === "LineString" || g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+            if (g.type === "LineString" || g.type === "MultiLineString") cs.forEach(function (l) { rings.push(l.map(function (q) { return R.xy(q[1], q[0]); })); });
+            else (g.type === "Polygon" ? [g.coordinates] : g.coordinates).forEach(function (pl) { pl.forEach(function (rg) { rings.push(rg.map(function (q) { return R.xy(q[1], q[0]); })); }); });
+            geo = {rings: rings, anchor: p._lx !== undefined ? R.xy(p._ly, p._lx) : null}; }
+          var j = TK.labelJob(w.site, w.key, p, geo, o, r); if (j) jobs.push(j); }); });
       jobs.forEach(function (j, i) { j.i = i; }); jobs.sort(function (a, b) { return a.pr - b.pr || a.i - b.i; });
       var pl = TK.LE.place(jobs, r, new TK.LE.Coll(64 * k), k, 6000), ctx = R.ctx;
       ctx.save(); R.clip();
@@ -802,7 +820,9 @@
         if (o.bg) { ctx.fillStyle = rgba(o.bgC, o.bgO); ctx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); }
         var n = q.lines.length; q.lines.forEach(function (t, i) { var y = (i - (n - 1) / 2) * q.lh;
           if (o.halo && o.haloW > 0) { ctx.lineWidth = 2 * o.haloW * k; ctx.strokeStyle = rgba(o.haloC, o.haloO); ctx.strokeText(t, 0, y); }
-          ctx.fillStyle = rgba(q.color || o.color || "#000", o.opacity); ctx.fillText(t, 0, y); });
+          ctx.fillStyle = rgba(q.color || o.color || "#000", o.opacity); ctx.fillText(t, 0, y);
+          if (o.underline || o.strike) { var tw = ctx.measureText(t).width, sz = o.size * k; ctx.fillRect(-tw / 2, y + (o.underline ? sz * 0.42 : -sz * 0.06), tw, Math.max(1, sz * 0.07));
+            if (o.underline && o.strike) ctx.fillRect(-tw / 2, y - sz * 0.06, tw, Math.max(1, sz * 0.07)); } });
         ctx.restore(); });
       ctx.restore(); return pl; }
     function legendItems() { var it = [], seen = {};
@@ -888,7 +908,7 @@
       var cs = [[f.E0, f.N0], [f.E1, f.N0], [f.E1, f.N1], [f.E0, f.N1]].map(function (q) { return utmInv(q[0], q[1], 50); });
       R.llb = [[Math.min.apply(null, cs.map(function (c) { return c.lat; })), Math.min.apply(null, cs.map(function (c) { return c.lon; }))],
         [Math.max.apply(null, cs.map(function (c) { return c.lat; })), Math.max.apply(null, cs.map(function (c) { return c.lon; }))]];
-      var poly = area.type === "poly" && area.ll ? area.ll : null;
+      var poly = (area.type === "poly" || area.type === "box") && area.ll ? area.ll : null;  // rev 0.5: hanya isi area kotak/poligon yang dicetak
       R.clip = function () { ctx.beginPath(); ctx.rect(fx, fy, fwp, fhp); ctx.clip();
         if (poly) { ctx.beginPath(); poly.forEach(function (q, i) { var p = R.xy(q[0], q[1]); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); ctx.clip(); } };
       function st(t) { if (status) status(t); }
@@ -896,7 +916,7 @@
       var bid = TK.baseOn(), b = CFG.basemaps.filter(function (x) { return x.id === bid; })[0], chain = Promise.resolve();
       if (b && b.url) chain = chain.then(function () { return drawTiles(R, b.url, b.subdomains || "abc", 1, b.maxNative || 19, 1, true, R.llb, note, "Basemap " + b.name); });
       CFG.rasters.forEach(function (r) { if (TK.RAS[r.id].on) chain = chain.then(function () { st("Memuat raster " + r.name + "…");
-        return drawTiles(R, r.url, null, r.minNative, r.maxNative, TK.RAS[r.id].layer.options.opacity, false, R.llb, note, r.name); }); });
+        return drawTiles(R, r.url, null, r.minNative, r.maxNative, TK.RAS[r.id].layer.options.opacity, false, R.llb, note, r.name, r.have); }); });
       return chain.then(function () { st("Menggambar vektor…"); return drawVectors(R, note); }).then(function (ws) {
         if (opt(".pp-me").checked) drawMeas(R);
         st("Menempatkan label…"); R.labels = drawLabels(R, ws);
@@ -933,7 +953,7 @@
           "/VP [<< /Type /Viewport /BBox [" + bb.join(" ") + "] /Name (Peta UTM 50N) /Measure << /Type /Measure /Subtype /GEO /Bounds [0 0 0 1 1 1 1 0] " +
           "/GPTS [" + g.join(" ") + "] /LPTS [0 0 0 1 1 1 1 0] /GCS << /Type /PROJCS /EPSG 32650 /WKT " + ps(WKT_OGC) + " >> >> >>] >>",
         null, null,
-        "<< /Title " + ps(opt(".pp-t").value.replace(/[^\x20-\x7e]/g, "-")) + " /Producer (Terrace Contour Mechanization web map) /Creator (KLG & RNA Team) >>"];
+        "<< /Title " + ps(opt(".pp-t").value.replace(/[^\x20-\x7e]/g, "-")) + " /Producer (Terrace Contour Design web map) /Creator (KLG & RNA Team) >>"];
       var content = "q " + Wpt.toFixed(3) + " 0 0 " + Hpt.toFixed(3) + " 0 0 cm /Im0 Do Q";
       var chunks = [], pos = 0, xref = [];
       function push(x) { var u = typeof x === "string" ? te.encode(x) : x; chunks.push(u); pos += u.length; }
@@ -952,7 +972,7 @@
     function worldFile(out) { var gt = out.gt; return [gt[1], 0, 0, gt[5], gt[0] + gt[1] / 2, gt[3] + gt[5] / 2].map(function (v) { return v.toFixed(6); }).join("\n") + "\n"; }
     function auxXml(out) { return '<PAMDataset>\n  <SRS dataAxisToSRSAxisMapping="1,2">' + WKT_OGC + '</SRS>\n  <GeoTransform> ' + out.gt.map(function (v) { return v.toFixed(6); }).join(", ") +
       '</GeoTransform>\n  <Metadata><MDI key="SCALE">1:' + Math.round(out.f.S) + '</MDI><MDI key="DPI">' + out.dpi + '</MDI></Metadata>\n</PAMDataset>\n'; }
-    TKX.lastExport = null;
+    TKX.lastExport = null; TKX.zip = zip; TKX.saveBlob = save;
     function doExport(fmtK) {
       var stEl = opt(".pp-st"), btns = pc.querySelectorAll(".pp-out button");
       if (parseScale(opt(".pp-s").value) < 0) { stEl.textContent = "Skala tidak valid. Contoh: 1:7500"; return; }
@@ -988,6 +1008,13 @@
       import("./tk3d.js?v=" + (CFG.version || "")).then(function (mod) { ld.remove(); v3 = mod.create(TK, TKX); v3.show(); })
         .catch(function (e) { ld.remove(); tbOn("cube", false); alert("Tampilan 3D gagal dimuat: " + e.message); console.error(e); });
     }
+    // ---- pilih/ekspor lintasan & edit batas bukit (modul tk_edit.js dimuat saat dibutuhkan)
+    var edMod = null;
+    function edLoad() { if (!edMod) edMod = import("./tk_edit.js?v=" + (CFG.version || "")).then(function (m) { return m.create(TK, TKX); });
+      return edMod; }
+    function openEdit(mode) { edLoad().then(function (E) { E.open(mode); }).catch(function (e) { alert("Modul edit gagal dimuat: " + e.message); console.error(e); }); }
+    TKX.openEdit = openEdit; TKX.editModule = edLoad; TKX.tbOn = tbOn;
+    try { if (LS && LS.getItem("tk_edit_v1")) edLoad().then(function (E) { E.applyStored(); }); } catch (e) {}
     TKX.open3d = open3d; TKX.view3d = function () { return v3; }; TKX.on3dClose = function () { tbOn("cube", false); };
     TKX.ready = true;
     document.dispatchEvent(new Event("tkx-ready"));
