@@ -134,7 +134,7 @@ export function create(TK, TKX) {
     geo.setIndex(nx * ny > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
     geo.computeVertexNormals(); geo.computeBoundingBox(); geo.computeBoundingSphere();
     const mat = new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide});
-    S.terr = new THREE.Mesh(geo, mat); world.add(S.terr); world.scale.z = S.exag;
+    S.terr = new THREE.Mesh(geo, mat); world.add(S.terr); world.scale.z = S.exag; if (S.ov) S.ov.geometry = geo;
     S.tex = null;
   }
   function lerpC(stops, t) { t = Math.max(0, Math.min(1, t)); const n = stops.length - 1, i = Math.min(n - 1, Math.floor(t * n)), f = t * n - i;
@@ -208,6 +208,34 @@ export function create(TK, TKX) {
 
   // ---------------------------------------------------------------- vektor -> 3D (drape)
   const LIFT = {kontur: 0.25, blok: 0.5, batas: 0.5, buf_aliran: 0.3, aliran: 0.4, celah: 0.6, lin_sisip: 0.6, lin_utama: 0.7, sambungan: 0.8, titik: 0.9, kanopi: 0.35};
+  // ---------------------------------------------------------------- overlay poligon (rev 0.5): isi & garis poligon digambar ke
+  // tekstur yang menempel tepat di permukaan DTM (mesh sama dengan terrain) -> buffer kanopi 4,1 m, batas, blok, buffer aliran ter-drape
+  const OVK = ["buf_aliran", "batas", "blok", "kanopi"];
+  let ovJob = 0;
+  function drawOverlay() {
+    if (!S.terr) return; const job = ++ovJob;
+    setTimeout(() => { if (job !== ovJob) return;
+      const m = S.g.meta, MAX = Math.min(renderer.capabilities.maxTextureSize, MOBILE ? 4096 : 8192);
+      const W = S.w >= S.h ? MAX : Math.round(MAX * S.w / S.h), H = S.w >= S.h ? Math.round(MAX * S.h / S.w) : MAX, pxm = S.w / W;
+      if (!S.ovCan || S.ovCan.width !== W || S.ovCan.height !== H) { S.ovCan = document.createElement("canvas"); S.ovCan.width = W; S.ovCan.height = H; }
+      const cx = S.ovCan.getContext("2d"); cx.clearRect(0, 0, W, H); let n = 0;
+      const XY = (lat, lon) => { const u = TKX.utm(lat, lon, 50); return [(u.E - m.x0) / pxm, (m.y0 - u.N) / pxm]; };
+      OVK.forEach(key => { if (!S.layers[S.site][key]) return; const d = S.dat[S.site + "/" + key]; if (!d) return;
+        const sym = TK.SYM[S.site][key], filt = TK.FILTER[key];
+        d.features.forEach(f => { if (!f.geometry || (filt && !filt(f))) return; const st = TK.sty(key, f, sym), g = f.geometry;
+          cx.beginPath();
+          if (key === "kanopi") { const p = XY(g.coordinates[1], g.coordinates[0]); cx.arc(p[0], p[1], CFG.kanopiR / pxm, 0, 2 * Math.PI); }
+          else (g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []).forEach(pl => pl.forEach(r => {
+            r.forEach((c, i) => { const p = XY(c[1], c[0]); if (i) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); }); cx.closePath(); }));
+          if (st.fill && st.fillOpacity > 0) { cx.fillStyle = TK.rgba(st.fillColor, Math.min(1, st.fillOpacity * 1.3)); cx.fill("evenodd"); }
+          if (key === "kanopi" && st.stroke !== false && st.weight > 0) { cx.lineWidth = Math.max(1, 0.35 / pxm); cx.strokeStyle = TK.rgba(st.color, st.opacity); cx.stroke(); }
+          n++; }); });
+      if (!S.ov) { S.ovTex = new THREE.CanvasTexture(S.ovCan); S.ovTex.colorSpace = THREE.SRGBColorSpace; S.ovTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        S.ov = new THREE.Mesh(S.terr.geometry, new THREE.MeshBasicMaterial({map: S.ovTex, transparent: true, depthWrite: false,
+          polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2})); S.ov.renderOrder = 1; world.add(S.ov); }
+      else { if (S.ov.geometry !== S.terr.geometry) S.ov.geometry = S.terr.geometry; if (S.ovTex.image !== S.ovCan) { S.ovTex.dispose(); S.ovTex = new THREE.CanvasTexture(S.ovCan);
+        S.ovTex.colorSpace = THREE.SRGBColorSpace; S.ov.material.map = S.ovTex; S.ov.material.needsUpdate = true; } }
+      S.ovTex.needsUpdate = true; S.ovN = n; }, 30); }
   function rebuildAll() { CFG.sites.filter(s => s.id === S.site)[0].layers.forEach(l => buildLayer(l.key)); }
   function clearLayer(key) { const o = S.objs[key]; if (!o) return; o.forEach(x => { world.remove(x); x.geometry.dispose(); x.material.dispose(); }); delete S.objs[key]; }
   function circleTex(ring) {
@@ -228,7 +256,9 @@ export function create(TK, TKX) {
       if (site !== S.site || !S.layers[site][key]) return;
       const sym = TK.SYM[site][key], filt = key === "kontur" ? TK.konFilter(site) : TK.FILTER[key], lift = LIFT[key] || 0.5, m = S.g.meta, step = Math.max(m.cx, m.cy);
       const feats = d.features.filter(f => !filt || filt(f)); const objs = [];
-      if (key === "titik" || key === "kanopi") {
+      if (OVK.indexOf(key) >= 0) drawOverlay();
+      if (key === "kanopi") { S.objs[key] = objs; drawLabels(); return; }  // kanopi: lingkaran 4,1 m di tekstur overlay (drape DTM)
+      if (key === "titik") {
         const pts = []; feats.forEach(f => { let c = f.geometry.type === "Point" ? f.geometry.coordinates : null;
           if (!c && f.geometry.type === "Polygon") { const r = f.geometry.coordinates[0]; let sx = 0, sy = 0; r.forEach(p => { sx += p[0]; sy += p[1]; }); c = [sx / r.length, sy / r.length]; }
           if (!c) return; const [x, y] = toLocal(c[1], c[0]); const h = hLocal(x, y); if (isFinite(h)) pts.push(x, y, h + lift); });
@@ -279,7 +309,7 @@ export function create(TK, TKX) {
     function put(sx, sy, w, h, html, style) { const bb = TK.LE.box(sx, sy, w, h, 0); if (coll.hit(bb)) return false; coll.add(bb);
       out.push('<div style="left:' + sx + 'px;top:' + sy + 'px;text-align:center;line-height:1.15;' + style + '">' + html + '</div>'); return true; }
     const ob = TK.LBL[site] && TK.LBL[site].blok;
-    if (S.labB && S.layers[site].blok && ob && ob.on && TK.VL[site].blok.data) {
+    if (S.labB && S.layers[site].blok && ob && TK.lblOn(site, "blok") && TK.VL[site].blok.data) {
       const css = TK.lblCss(ob, ob.color), f = TK.LE.font(ob, 1);
       TK.VL[site].blok.data.features.forEach(ft => { const p = ft.properties; if (p._lx === undefined) return;
         const [x, y] = toLocal(p._ly, p._lx), h = hLocal(x, y); if (!isFinite(h)) return; const s = proj(x, y, h + 3); if (!s) return;
@@ -370,6 +400,7 @@ export function create(TK, TKX) {
     '<div class="tkm-act"><button type="button" class="m-fin">Selesai</button><button type="button" class="m-undo">Hapus titik</button><button type="button" class="m-clr">Hapus semua hasil</button></div><div class="tkm-list"></div>';
   if (TKX.snapUI) { const sh = el("div"); mp.querySelector(".tkm-help").before(sh); TKX.snapUI(sh, null); }
   mp.querySelector(".tkc-x").onclick = () => toggleMeas(false);
+  if (TKX.draggable) TKX.draggable(mp, mp.querySelector(".tkc-h"));
   mp.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { M.mode = M.mode === b.dataset.m ? null : b.dataset.m; M.pts = []; measUI(); liveMeas(); });
   mp.querySelector(".m-fin").onclick = () => finishMeas(); mp.querySelector(".m-undo").onclick = () => { M.pts.pop(); liveMeas(); };
   mp.querySelector(".m-clr").onclick = () => TKX.clearMeas();

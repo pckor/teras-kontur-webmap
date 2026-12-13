@@ -157,3 +157,17 @@ html.tk-printing .tk-print-map .tk-hdr, html.tk-printing .tk-print-map .tk-card,
     overflow-y: auto; border-radius: 12px 12px 0 0;}
   .tkp .pp-g2 {grid-template-columns: 1fr 1fr 1fr 1fr;} .tkp .pp-g2 .tk-f span {font-size: 11px;}
 }
+/* ---- rev 0.5 */
+.tk-drag {cursor: move; touch-action: none; user-select: none;} .tk-dragging {opacity: .92; box-shadow: 0 6px 22px rgba(0,0,0,.4) !important;}
+.tke {width: 330px;} .tke-row {display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0;}
+.tke-row button {border: 1px solid var(--tk-bd, #bbb); background: var(--tk-btn, #f6f6f6); color: var(--tk-fg, #222); border-radius: 5px; padding: 4px 8px; cursor: pointer; font: inherit;}
+.tke-row button:disabled {opacity: .5; cursor: default;} .tke-save, .tke-exp {background: var(--tk-acc, #1f8f4e) !important; color: var(--tk-acc-fg, #fff) !important; font-weight: 600 !important;}
+.tke-sum {font-weight: 600; margin: 4px 0;} .tke-st {font-size: 11.5px; min-height: 1.1em; font-weight: 600;}
+.tke-list {max-height: 90px; overflow: auto; display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 11px; margin: 3px 0;}
+.tke-res {margin-top: 6px; border-top: 1px solid var(--tk-bd, #ddd); padding-top: 4px;} .tke-ok {color: #1b8a3a; font-weight: 700;} .tke-bad {color: #d32f2f; font-weight: 700;}
+.tke-v {background: #fff; border: 2px solid #d50000; box-sizing: border-box; cursor: move;} .tke-v.on {background: #ffd400; border-color: #000;}
+.tke-m {background: rgba(213,0,0,.55); border: 1.5px solid #fff; border-radius: 50%; box-sizing: border-box; cursor: copy;}
+.tk-prog .tk-mbox {width: 340px;} .tkpg-bar {height: 14px; border-radius: 7px; background: #e5e5e5; overflow: hidden; margin: 10px 0 6px;}
+.tkpg-bar span {display: block; height: 100%; width: 1%; background: linear-gradient(90deg, #1f8f4e, #7cc576); transition: width .2s;}
+.tkpg-t {font-size: 12px;} .tkpg-p {font-weight: 700;}
+@media (max-width: 760px) { .tke {width: auto;} }
