@@ -56,7 +56,7 @@ export function create(TK, TKX) {
   bg(); document.addEventListener("tk-theme", bg);
 
   // ---------------------------------------------------------------- status
-  const S = {site: null, g: null, exag: 1.5, color: "map", layers: {}, ghost: false, labB: true, labZ: true, objs: {}, terr: null,
+  const S = {dat: {}, labData: {}, labBusy: {}, site: null, g: null, exag: 1.5, color: "map", layers: {}, ghost: false, labB: true, labZ: true, objs: {}, terr: null,
     E0: 0, N0: 0, w: 0, h: 0, zr: 1, tex: null, texNote: ""};
   CFG.sites.forEach(s => { S.layers[s.id] = {}; s.layers.forEach(l => { S.layers[s.id][l.key] = null; }); });
 
@@ -224,9 +224,9 @@ export function create(TK, TKX) {
     clearLayer(key); const site = S.site;
     if (!S.layers[site][key]) { drawLabels(); return; }
     const file = TK.FILE[key]; if (!file) return;
-    TK.load(site, file).then(d => {
+    TK.load(site, file).then(d => { S.dat[site + "/" + key] = d;
       if (site !== S.site || !S.layers[site][key]) return;
-      const sym = TK.SYM[site][key], filt = TK.FILTER[key], lift = LIFT[key] || 0.5, m = S.g.meta, step = Math.max(m.cx, m.cy);
+      const sym = TK.SYM[site][key], filt = key === "kontur" ? TK.konFilter(site) : TK.FILTER[key], lift = LIFT[key] || 0.5, m = S.g.meta, step = Math.max(m.cx, m.cy);
       const feats = d.features.filter(f => !filt || filt(f)); const objs = [];
       if (key === "titik" || key === "kanopi") {
         const pts = []; feats.forEach(f => { let c = f.geometry.type === "Point" ? f.geometry.coordinates : null;
@@ -275,19 +275,27 @@ export function create(TK, TKX) {
       const sx = (v3.x + 1) / 2 * W, sy = (1 - v3.y) / 2 * H; if (sx < -50 || sy < -20 || sx > W + 50 || sy > H + 20) return null; return [sx, sy]; }
     const site = S.site, sc = CFG.sites.filter(s => s.id === site)[0];
     const dist = cam.isPerspectiveCamera ? cam.position.distanceTo(ctlP.target) : (S.w / cam.zoom);
-    if (S.labB && S.layers[site].blok && TK.LBL[site] && TK.LBL[site].on && TK.VL[site].blok.data) {
-      const o = TK.LBL[site], css = TK.lblCss(o);
-      TK.VL[site].blok.data.features.forEach(f => { const p = f.properties; if (p._lx === undefined) return;
+    const coll = new TK.LE.Coll(48);
+    function put(sx, sy, w, h, html, style) { const bb = TK.LE.box(sx, sy, w, h, 0); if (coll.hit(bb)) return false; coll.add(bb);
+      out.push('<div style="left:' + sx + 'px;top:' + sy + 'px;text-align:center;line-height:1.15;' + style + '">' + html + '</div>'); return true; }
+    const ob = TK.LBL[site] && TK.LBL[site].blok;
+    if (S.labB && S.layers[site].blok && ob && ob.on && TK.VL[site].blok.data) {
+      const css = TK.lblCss(ob, ob.color), f = TK.LE.font(ob, 1);
+      TK.VL[site].blok.data.features.forEach(ft => { const p = ft.properties; if (p._lx === undefined) return;
         const [x, y] = toLocal(p._ly, p._lx), h = hLocal(x, y); if (!isFinite(h)) return; const s = proj(x, y, h + 3); if (!s) return;
-        out.push('<div style="left:' + s[0] + 'px;top:' + s[1] + 'px;text-align:center;line-height:1.15;' + css + '">' + TK.lblText(o, p) + '</div>'); }); }
+        const lines = TK.lblLines(ob, p); if (!lines.length) return;
+        const w = Math.max(...lines.map(t => TK.LE.tw(f, t))) + 8, hh = ob.size * 1.2 * lines.length + 4;
+        put(s[0], s[1], w, hh, lines.map(TK.esc).join("<br>"), css); }); }
     if (S.labZ && dist < 2500) sc.layers.forEach(l => {
-      const v = TK.VL[site][l.key]; if (!l.labFile || !v.lab || !v.labData || !S.layers[site][l.key]) return;
-      const col = TK.SYM[site][l.key].color; let n = 0;
-      for (const f of v.labData.features) { if (n > 350) break; const p = f.properties; if (l.labFilter && p.j !== l.labFilter) continue;
-        if (l.key === "kontur" && !p.m && dist > 900) continue;
-        const c = f.geometry.coordinates, [x, y] = toLocal(c[1], c[0]), h = hLocal(x, y); if (!isFinite(h)) continue;
-        const s = proj(x, y, h + 1); if (!s) continue; n++;
-        out.push('<div style="left:' + s[0] + 'px;top:' + s[1] + 'px;color:' + col + ';text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff">' + fmt(p.z, 1) + '</div>'); } });
+      const v = TK.VL[site][l.key]; if (!l.labFile || !v.lab || !S.layers[site][l.key]) return;
+      const lk = site + "/" + l.labFile; if (!S.labData[lk]) { if (!S.labBusy[lk]) { S.labBusy[lk] = 1; TK.load(site, l.labFile).then(d => { S.labData[lk] = d; drawLabels(); }); } return; }
+      const o = TK.LBL[site][l.key], col = TK.zColor(site, l.key, o), css = TK.lblCss(o, col), f = TK.LE.font(o, 1); let n = 0;
+      for (const ft of S.labData[lk].features) { if (n > 350) break; const p = ft.properties; if (l.labFilter && p.j !== l.labFilter) continue;
+        if (l.key === "kontur") { const K = TK.KON[site], q = p.z / K.iv; if (Math.abs(q - Math.round(q)) > 1e-6) continue;
+          if (!TK.konMajor(site, p.z) && dist > 900) continue; }
+        const c = ft.geometry.coordinates, [x, y] = toLocal(c[1], c[0]), h = hLocal(x, y); if (!isFinite(h)) continue;
+        const s = proj(x, y, h + 1); if (!s) continue; const t = TK.ztext(o, p.z);
+        if (put(s[0], s[1], TK.LE.tw(f, t) + 6, o.size * 1.2 + 4, TK.esc(t), css)) n++; } });
     // hasil ukur
     TKX.meas.forEach(mm => { const pts = mm.pts.map(p => toLocal(p[0], p[1])); let x = 0, y = 0;
       if (mm.type === "area") { pts.forEach(p => { x += p[0]; y += p[1]; }); x /= pts.length; y /= pts.length; } else { [x, y] = pts[pts.length - 1]; }
@@ -342,9 +350,17 @@ export function create(TK, TKX) {
       prev = t; }
     return null; }
   function llOf(p) { const g = TKX.utmInv(p.x + S.E0, p.y + S.N0, 50); return [g.lat, g.lon]; }
+  // snapping 3D: toleransi piksel -> meter di kedalaman titik; layer = yang tampil di 3D
+  function snapLL(p) { const ll = llOf(p); if (!TKX.snap || !TKX.snapOpt.on) { snapNote = ""; return ll; }
+    let m; if (cam.isPerspectiveCamera) { tmp.set(p.x, p.y, p.h * S.exag); m = 2 * cam.position.distanceTo(tmp) * Math.tan(cam.fov * Math.PI / 360) / Math.max(1, cv.clientHeight); }
+    else m = (cam.top - cam.bottom) / cam.zoom / Math.max(1, cv.clientHeight);
+    const lys = []; Object.keys(S.layers[S.site] || {}).forEach(k => { const d = S.dat[S.site + "/" + k];
+      if (S.layers[S.site][k] && d) lys.push({site: S.site, key: k, data: d, tag: k === "kontur" ? "3d" + TK.KON[S.site].iv : "3d"}); });
+    const r = TKX.snap(ll, TKX.snapOpt.tol * m, lys); snapNote = r ? (r.kind === "vertex" ? "snap: vertex " : "snap: tepi ") + r.key : ""; return r ? r.ll : ll; }
+  let snapNote = "";
   cv.addEventListener("pointermove", (e) => { const p = pick(e);
     if (p) { st.innerHTML = "<span>" + S.site + "</span><span>E " + fmt(p.x + S.E0, 2) + "</span><span>N " + fmt(p.y + S.N0, 2) + "</span><span>Z " + fmt(p.h + S.g.meta.zmin, 2) + " m</span><span>" + (view === "3d" ? "3D" : "Top (2D)") + " · exag " + S.exag.toFixed(1) + "×</span>";
-      if (M.mode && M.mode !== "point" && M.pts.length) liveMeas(llOf(p)); } });
+      if (M.mode) { const sl = snapLL(p); if (snapNote) st.innerHTML += "<span class='tk3-snap'>" + snapNote + "</span>"; if (M.mode !== "point" && M.pts.length) liveMeas(sl); } } });
 
   // ---------------------------------------------------------------- alat ukur 3D (hasil dibagi dengan peta 2D lewat TKX.meas)
   const M = {mode: null, pts: []}; let liveObj = null, downAt = null;
@@ -352,6 +368,7 @@ export function create(TK, TKX) {
     '<div class="tkm-modes"><button type="button" data-m="line">Jarak</button><button type="button" data-m="area">Luas</button><button type="button" data-m="point">Titik</button></div>' +
     '<div class="tkm-help">Klik di permukaan; klik ganda / Selesai untuk mengakhiri. Hasil juga tampil di peta 2D.</div><div class="tkm-live"></div>' +
     '<div class="tkm-act"><button type="button" class="m-fin">Selesai</button><button type="button" class="m-undo">Hapus titik</button><button type="button" class="m-clr">Hapus semua hasil</button></div><div class="tkm-list"></div>';
+  if (TKX.snapUI) { const sh = el("div"); mp.querySelector(".tkm-help").before(sh); TKX.snapUI(sh, null); }
   mp.querySelector(".tkc-x").onclick = () => toggleMeas(false);
   mp.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { M.mode = M.mode === b.dataset.m ? null : b.dataset.m; M.pts = []; measUI(); liveMeas(); });
   mp.querySelector(".m-fin").onclick = () => finishMeas(); mp.querySelector(".m-undo").onclick = () => { M.pts.pop(); liveMeas(); };
@@ -365,7 +382,7 @@ export function create(TK, TKX) {
   cv.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY, performance.now()]; });
   cv.addEventListener("pointerup", (e) => {
     if (!M.mode || !downAt) return; const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5; downAt = null; if (moved || e.button !== 0) return;
-    const p = pick(e); if (!p) return; const ll = llOf(p);
+    const p = pick(e); if (!p) return; const ll = snapLL(p);
     if (M.mode === "point") { TKX.addMeas("point", [ll]); return; }
     M.pts.push(ll); liveMeas(); });
   cv.addEventListener("dblclick", () => { if (M.mode && M.mode !== "point") { M.pts.pop(); finishMeas(); } });
