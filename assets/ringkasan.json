@@ -23,7 +23,17 @@
    },
    "kontur": 3834,
    "label_kontur": 18182,
-   "kontur_km": 3699.3
+   "kontur_km": 3699.3,
+   "blok": 72,
+   "blok_fields": [
+    "BLOK",
+    "ID_BLOK",
+    "ESTATE",
+    "AFDELING",
+    "NAMA_PT",
+    "HA_GIS"
+   ],
+   "blok_zip": "JB1_Blok.zip"
   },
   "LJ2": {
    "buffer_aliran": 28,
@@ -46,7 +56,16 @@
    },
    "kontur": 1637,
    "label_kontur": 5935,
-   "kontur_km": 1191.3
+   "kontur_km": 1191.3,
+   "blok": 17,
+   "blok_fields": [
+    "BLOK",
+    "ESTATE",
+    "NAMA_PT",
+    "AFDELING",
+    "LUAS"
+   ],
+   "blok_zip": "LJ2_Afd13_Blok.zip"
   }
  },
  "ringkasan": {
