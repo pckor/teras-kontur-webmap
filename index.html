@@ -4,6 +4,7 @@
     
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
+    <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
     <link rel="icon" type="image/png" href="assets/logo_dsng.png">
     
 <style>
@@ -56,6 +57,14 @@
 .lg-grad {height: 10px; border: 1px solid #888; margin-top: 2px;} .lg-gl {display: flex; justify-content: space-between;}
 .tk-lab span {position: absolute; left: 0; top: 0; white-space: nowrap; font: 700 11px/1 system-ui, sans-serif;
   text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;}
+.tk-labb span {font-size: 13px; line-height: 1.15;}
+.tk-es {font-weight: 700; color: #0b5d3b; margin: 6px 0 1px; border-top: 1px solid #d6e5da; padding-top: 4px; font-size: 11.5px;}
+.tk-hint {color: #666; font-size: 10.5px; margin-top: 4px;}
+.tk-ed select {max-width: 150px; font-size: 12px;}
+.tk-ab {font-size: 10.5px; font-style: italic;}
+table.tk-pt {border-collapse: collapse; margin-top: 4px; font-size: 12px;} .tk-pt td {padding: 1px 6px 1px 0; border-bottom: 1px solid #eee;}
+.tk-pt td:first-child {color: #555;}
+.leaflet-container.tk-nobase {background: var(--tk-mapbg, #f2f2ee);}
 .tk-hdr {position: absolute; top: 8px; left: 0; right: 0; margin: 0 auto; width: max-content; z-index: 1000; display: flex; align-items: center;
   gap: 12px; padding: 5px 8px 5px 8px; background: rgba(255,255,255,.94); border-radius: 16px;
   box-shadow: 0 2px 10px rgba(0,0,0,.28); max-width: calc(100% - 140px); box-sizing: border-box;}
@@ -66,10 +75,9 @@
   background: linear-gradient(135deg, #0b5d3b, #1f8f4e); color: #fff; font: 800 22px/1 "Montserrat", system-ui, sans-serif;
   letter-spacing: 1.5px;}
 .tk-ttl {min-width: 0;}
-.tk-t1 {font: 800 22px/1.12 "Montserrat", system-ui, sans-serif; letter-spacing: .2px; white-space: nowrap;
-  background: linear-gradient(90deg, #0b5d3b 0%, #1f8f4e 55%, #9a7b16 100%); -webkit-background-clip: text; background-clip: text;
-  color: transparent;}
-.tk-t2 {font: 600 12.5px/1.3 "Montserrat", system-ui, sans-serif; letter-spacing: 1.6px; color: #4d5d53; margin-top: 2px;}
+.tk-t1 {font: 800 22px/1.18 "Montserrat", system-ui, sans-serif; letter-spacing: .4px; white-space: nowrap; color: #000;
+  text-shadow: -1.6px 0px 0 #FFD400,1.6px 0px 0 #FFD400,0px -1.6px 0 #FFD400,0px 1.6px 0 #FFD400,-1.1px -1.1px 0 #FFD400,1.1px -1.1px 0 #FFD400,-1.1px 1.1px 0 #FFD400,1.1px 1.1px 0 #FFD400;}
+.tk-t2 {font: 700 12.5px/1.3 "Montserrat", system-ui, sans-serif; letter-spacing: 1.6px; color: #000; margin-top: 3px;}
 .tk-hbtn {flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #c8d8cc; background: #f3f8f4; color: #0b5d3b;
   cursor: pointer; font: 700 16px/20px system-ui, sans-serif; padding: 0;}
 .tk-hdr-min .tk-ttl {display: none;} .tk-hdr-min {gap: 6px; padding: 4px 6px;}
@@ -88,6 +96,8 @@
   .tk-row {min-height: 28px;} .tk-z, .tk-eb-b {height: 26px; min-width: 28px;}
 }
 </style>
+    <link rel="stylesheet" href="assets/tk_tools.css?v=0.3">
+    <script defer src="assets/tk_tools.js?v=0.3"></script>
     <meta name="robots" content="noindex, nofollow">
     <title>Terrace Contour Mechanization (KLG & RNA Team) — JB1 & LJ2</title>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -103,7 +113,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_65cb76f2c02c1b3e1662ba36819e418b {
+                #map_0a019cac36fb889f18bde4144ff36636 {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -347,14 +357,14 @@
 <body>
     
     
-            <div class="folium-map" id="map_65cb76f2c02c1b3e1662ba36819e418b" ></div>
+            <div class="folium-map" id="map_0a019cac36fb889f18bde4144ff36636" ></div>
         
 </body>
 <script>
     
     
-            var map_65cb76f2c02c1b3e1662ba36819e418b = L.map(
-                "map_65cb76f2c02c1b3e1662ba36819e418b",
+            var map_0a019cac36fb889f18bde4144ff36636 = L.map(
+                "map_0a019cac36fb889f18bde4144ff36636",
                 {
                     center: [1.1492860753506398, 116.8151327313705],
                     crs: L.CRS.EPSG3857,
@@ -374,13 +384,13 @@
 
                 }
             );
-            L.control.scale().addTo(map_65cb76f2c02c1b3e1662ba36819e418b);
+            L.control.scale().addTo(map_0a019cac36fb889f18bde4144ff36636);
 
             
 
         
     
-            map_65cb76f2c02c1b3e1662ba36819e418b.fitBounds(
+            map_0a019cac36fb889f18bde4144ff36636.fitBounds(
                 [[1.1492860753506398, 116.8151327313705], [1.1492860753506398, 116.8151327313705]],
                 {"maxZoom": 13}
             );
@@ -393,12 +403,12 @@
   "titleCancel": "Exit Full Screen",
   "forceSeparateButton": false,
 }
-            ).addTo(map_65cb76f2c02c1b3e1662ba36819e418b);
+            ).addTo(map_0a019cac36fb889f18bde4144ff36636);
         
     
 (function(){
-var map = map_65cb76f2c02c1b3e1662ba36819e418b;
-var CFG = {"sites": [{"id": "JB1", "label": "JB1", "layers": [{"key": "lin_utama", "label": "Lintasan teras utama (1.274)", "on": true, "labFile": "label_lintasan", "labFilter": "U"}, {"key": "lin_sisip", "label": "Lintasan teras sisip (1.756)", "on": true, "labFile": "label_lintasan", "labFilter": "S"}, {"key": "sambungan", "label": "Sambungan celah (40)", "on": true}, {"key": "celah", "label": "Celah tak tersambung (1.601)", "on": false}, {"key": "batas", "label": "Batas bukit teras (80)", "on": true}, {"key": "titik", "label": "Titik tanam (37.133)", "on": true, "minZoom": 17}, {"key": "kanopi", "label": "Buffer kanopi 4,1 m", "on": true, "minZoom": 17}, {"key": "aliran", "label": "Aliran D8 / Strahler (1.734 ruas)", "on": true}, {"key": "buf_aliran", "label": "Buffer aliran 2 m", "on": true}, {"key": "kontur", "label": "Kontur DTM 0,5 m (3.834 garis)", "on": false, "labFile": "label_kontur"}]}, {"id": "LJ2", "label": "LJ2", "layers": [{"key": "lin_utama", "label": "Lintasan teras utama (298)", "on": true, "labFile": "label_lintasan", "labFilter": "U"}, {"key": "lin_sisip", "label": "Lintasan teras sisip (348)", "on": true, "labFile": "label_lintasan", "labFilter": "S"}, {"key": "sambungan", "label": "Sambungan celah (6)", "on": true}, {"key": "celah", "label": "Celah tak tersambung (275)", "on": false}, {"key": "batas", "label": "Batas bukit teras (28)", "on": true}, {"key": "titik", "label": "Titik tanam (6.328)", "on": true, "minZoom": 17}, {"key": "kanopi", "label": "Buffer kanopi 4,1 m", "on": true, "minZoom": 17}, {"key": "aliran", "label": "Aliran D8 / Strahler (1.089 ruas)", "on": true}, {"key": "buf_aliran", "label": "Buffer aliran 2 m", "on": true}, {"key": "kontur", "label": "Kontur DTM 0,5 m (1.637 garis)", "on": false, "labFile": "label_kontur"}]}], "basemaps": [{"id": "esri", "name": "Esri", "on": true, "maxNative": 19, "attr": "Esri, Maxar, Earthstar Geographics", "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"}, {"id": "google", "name": "Google", "on": false, "maxNative": 20, "attr": "© Google", "subdomains": "0123", "url": "https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}"}, {"id": "ghybrid", "name": "Google Hybrid", "on": false, "maxNative": 20, "attr": "© Google", "subdomains": "0123", "url": "https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"}, {"id": "osm", "name": "OpenStreetMap", "on": false, "maxNative": 19, "attr": "© OpenStreetMap contributors", "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"}, {"id": "otm", "name": "OpenTopoMap", "on": false, "maxNative": 17, "attr": "© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)", "url": "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"}], "rasters": [{"id": "elevasi", "name": "Elevasi DTM LiDAR", "on": true, "opacity": 0.85, "z": 1, "url": "tiles/elevasi/{z}/{x}/{y}.png", "bounds": [[1.0854060253771791, 116.77203094472858], [1.2131617781054107, 116.85823181756706]], "minNative": 11, "maxNative": 17}, {"id": "lereng", "name": "Slope gradient % (kelas lereng)", "on": false, "opacity": 0.75, "z": 2, "url": "tiles/lereng/{z}/{x}/{y}.png", "bounds": [[1.0854060253771791, 116.77203094472858], [1.2131617781054107, 116.85823181756706]], "minNative": 11, "maxNative": 17}], "zminPts": 17, "zminLabel": 16, "legendHtml": "<div class=\"lg-t\">Vector</div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"lin_utama\"></span><span>Lintasan teras utama</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"lin_sisip\"></span><span>Lintasan teras sisip</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"sambungan\"></span><span>Sambungan celah (jembatan kontur)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"batas\"></span><span>Batas bukit teras (pokok + 4 m)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"titik\"></span><span>Titik tanam (zoom ≥ 17)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"kanopi\"></span><span>Buffer kanopi 4,1 m (zoom ≥ 17)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"aliran\"></span><span>Aliran D8 (tebal = orde Strahler)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"buf_aliran\"></span><span>Buffer aliran 2 m</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"kontur\"></span><span>Kontur DTM 0,5 m (indeks tiap 2,5 m tebal)</span></div><div class=\"lg-r\"><span class=\"lg-sw\"><b style=\"font-size:11px;color:#555\">Z</b></span><span>Label Z elevasi (tombol Z, zoom ≥ 16)</span></div><div class=\"lg-t\">Celah tak tersambung — sebab</div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#00e676\"></span><span>bisa disambung (semua aturan)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#00b7ff\"></span><span>memotong aliran D8 (buffer 2 m)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#d7191c\"></span><span>lereng > 41 % (Conservation)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#7f7f7f\"></span><span>kontur memutar jauh (> 60 m)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#a6761d\"></span><span>keluar bukit / zona</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#e6c300\"></span><span>datar < 14 % > 25 m</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#984ea3\"></span><span>berbalik sejajar lintasan sendiri</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#ff00ff\"></span><span>rapat 4,1–8,2 m (kanopi)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#7a0177\"></span><span>rapat < 4,1 m</span></div><div class=\"lg-t\">Raster</div><div style=\"width:100%\"><div>Elevasi (m)</div><div class=\"lg-grad\" style=\"background:linear-gradient(to right,#01cc66, #75e37d, #edfb95, #ccbe7d, #90715d, #ab938e, #e7e0df)\"></div><div class=\"lg-gl\"><span>92</span><span>117</span><span>143</span></div></div><div style=\"margin-top:4px\">Slope gradient % (kelas lereng)</div><div class=\"lg-r\"><span class=\"lg-box\" style=\"background:#fee08b;\"></span><span>0–14 % : Non Terrace</span></div><div class=\"lg-r\"><span class=\"lg-box\" style=\"background:#1a9850;\"></span><span>14–41 % : Terrace</span></div><div class=\"lg-r\"><span class=\"lg-box\" style=\"background:#d73027;\"></span><span>> 41 % : Conservation Area</span></div>", "celah": {"0": ["#00e676", "bisa disambung (semua aturan)"], "1": ["#00b7ff", "memotong aliran D8 (buffer 2 m)"], "2": ["#d7191c", "lereng > 41 % (Conservation)"], "3": ["#7f7f7f", "kontur memutar jauh (> 60 m)"], "4": ["#a6761d", "keluar bukit / zona"], "5": ["#ff7f00", "beda tinggi gabungan > 1 m"], "6": ["#e6c300", "datar < 14 % > 25 m"], "7": ["#984ea3", "berbalik sejajar lintasan sendiri"], "8": ["#ff00ff", "rapat 4,1–8,2 m (kanopi)"], "9": ["#7a0177", "rapat < 4,1 m"]}, "celahGrad": "#00e676,#00b7ff,#d7191c,#7f7f7f,#a6761d,#e6c300,#984ea3,#ff00ff,#7a0177", "logo": "assets/logo_dsng.png", "title": "Terrace Contour Mechanization", "team": "(KLG &amp; RNA Team)"};
+var map = map_0a019cac36fb889f18bde4144ff36636;
+var CFG = {"sites": [{"id": "JB1", "label": "JB1", "layers": [{"key": "blok", "label": "Blok kebun (72) — JB1_Blok.zip", "on": true}, {"key": "lin_utama", "label": "Lintasan teras utama (1.274)", "on": true, "labFile": "label_lintasan", "labFilter": "U"}, {"key": "lin_sisip", "label": "Lintasan teras sisip (1.756)", "on": true, "labFile": "label_lintasan", "labFilter": "S"}, {"key": "sambungan", "label": "Sambungan celah (40)", "on": true}, {"key": "celah", "label": "Celah tak tersambung (1.601)", "on": false}, {"key": "batas", "label": "Batas bukit teras (80)", "on": true}, {"key": "titik", "label": "Titik tanam (37.133)", "on": true, "minZoom": 17}, {"key": "kanopi", "label": "Buffer kanopi 4,1 m", "on": true, "minZoom": 17}, {"key": "aliran", "label": "Aliran D8 / Strahler (1.734 ruas)", "on": true}, {"key": "buf_aliran", "label": "Buffer aliran 2 m", "on": true}, {"key": "kontur", "label": "Kontur DTM 0,5 m (3.834 garis)", "on": false, "labFile": "label_kontur"}], "blokFields": ["BLOK", "ID_BLOK", "ESTATE", "AFDELING", "NAMA_PT", "HA_GIS"]}, {"id": "LJ2", "label": "LJ2", "layers": [{"key": "blok", "label": "Blok kebun (17) — LJ2_Afd13_Blok.zip", "on": true}, {"key": "lin_utama", "label": "Lintasan teras utama (298)", "on": true, "labFile": "label_lintasan", "labFilter": "U"}, {"key": "lin_sisip", "label": "Lintasan teras sisip (348)", "on": true, "labFile": "label_lintasan", "labFilter": "S"}, {"key": "sambungan", "label": "Sambungan celah (6)", "on": true}, {"key": "celah", "label": "Celah tak tersambung (275)", "on": false}, {"key": "batas", "label": "Batas bukit teras (28)", "on": true}, {"key": "titik", "label": "Titik tanam (6.328)", "on": true, "minZoom": 17}, {"key": "kanopi", "label": "Buffer kanopi 4,1 m", "on": true, "minZoom": 17}, {"key": "aliran", "label": "Aliran D8 / Strahler (1.089 ruas)", "on": true}, {"key": "buf_aliran", "label": "Buffer aliran 2 m", "on": true}, {"key": "kontur", "label": "Kontur DTM 0,5 m (1.637 garis)", "on": false, "labFile": "label_kontur"}], "blokFields": ["BLOK", "ESTATE", "NAMA_PT", "AFDELING", "LUAS"]}], "basemaps": [{"id": "esri", "name": "Esri", "on": true, "maxNative": 19, "attr": "Esri, Maxar, Earthstar Geographics", "cors": true, "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"}, {"id": "google", "name": "Google", "on": false, "maxNative": 20, "attr": "© Google", "subdomains": "0123", "url": "https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}"}, {"id": "ghybrid", "name": "Google Hybrid", "on": false, "maxNative": 20, "attr": "© Google", "subdomains": "0123", "url": "https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"}, {"id": "osm", "name": "OpenStreetMap", "on": false, "maxNative": 19, "attr": "© OpenStreetMap contributors", "cors": true, "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"}, {"id": "otm", "name": "OpenTopoMap", "on": false, "maxNative": 17, "attr": "© OpenStreetMap, SRTM | © OpenTopoMap (CC-BY-SA)", "url": "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"}, {"id": "none", "name": "No Basemap", "on": false, "url": null, "attr": ""}], "rasters": [{"id": "elevasi", "name": "Elevasi DTM LiDAR", "on": true, "opacity": 0.85, "z": 1, "url": "tiles/elevasi/{z}/{x}/{y}.png", "bounds": [[1.0854060253771791, 116.77203094472858], [1.2131617781054107, 116.85823181756706]], "minNative": 11, "maxNative": 17}, {"id": "lereng", "name": "Slope gradient % (kelas lereng)", "on": false, "opacity": 0.75, "z": 2, "url": "tiles/lereng/{z}/{x}/{y}.png", "bounds": [[1.0854060253771791, 116.77203094472858], [1.2131617781054107, 116.85823181756706]], "minNative": 11, "maxNative": 17}], "zminPts": 17, "zminLabel": 16, "legendHtml": "<div class=\"lg-t\">Vector</div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"blok\"></span><span>Blok kebun (shapefile)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"lin_utama\"></span><span>Lintasan teras utama</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"lin_sisip\"></span><span>Lintasan teras sisip</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"sambungan\"></span><span>Sambungan celah (jembatan kontur)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"batas\"></span><span>Batas bukit teras (pokok + 4 m)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"titik\"></span><span>Titik tanam (zoom ≥ 17)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"kanopi\"></span><span>Buffer kanopi 4,1 m (zoom ≥ 17)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"aliran\"></span><span>Aliran D8 (tebal = orde Strahler)</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"buf_aliran\"></span><span>Buffer aliran 2 m</span></div><div class=\"lg-r\"><span class=\"lg-sw\" data-lk=\"kontur\"></span><span>Kontur DTM 0,5 m (indeks tiap 2,5 m tebal)</span></div><div class=\"lg-r\"><span class=\"lg-sw\"><b style=\"font-size:11px;color:#555\">Z</b></span><span>Label Z elevasi (tombol Z, zoom ≥ 16)</span></div><div class=\"lg-t\">Celah tak tersambung — sebab</div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#00e676\"></span><span>bisa disambung (semua aturan)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#00b7ff\"></span><span>memotong aliran D8 (buffer 2 m)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#d7191c\"></span><span>lereng > 41 % (Conservation)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#7f7f7f\"></span><span>kontur memutar jauh (> 60 m)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#a6761d\"></span><span>keluar bukit / zona</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#e6c300\"></span><span>datar < 14 % > 25 m</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#984ea3\"></span><span>berbalik sejajar lintasan sendiri</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#ff00ff\"></span><span>rapat 4,1–8,2 m (kanopi)</span></div><div class=\"lg-r\"><span class=\"lg-ln lg-dash\" style=\"border-top-color:#7a0177\"></span><span>rapat < 4,1 m</span></div><div class=\"lg-t\">Raster</div><div style=\"width:100%\"><div>Elevasi (m)</div><div class=\"lg-grad\" style=\"background:linear-gradient(to right,#01cc66, #75e37d, #edfb95, #ccbe7d, #90715d, #ab938e, #e7e0df)\"></div><div class=\"lg-gl\"><span>92</span><span>117</span><span>143</span></div></div><div style=\"margin-top:4px\">Slope gradient % (kelas lereng)</div><div class=\"lg-r\"><span class=\"lg-box\" style=\"background:#fee08b;\"></span><span>0–14 % : Non Terrace</span></div><div class=\"lg-r\"><span class=\"lg-box\" style=\"background:#1a9850;\"></span><span>14–41 % : Terrace</span></div><div class=\"lg-r\"><span class=\"lg-box\" style=\"background:#d73027;\"></span><span>> 41 % : Conservation Area</span></div>", "celah": {"0": ["#00e676", "bisa disambung (semua aturan)"], "1": ["#00b7ff", "memotong aliran D8 (buffer 2 m)"], "2": ["#d7191c", "lereng > 41 % (Conservation)"], "3": ["#7f7f7f", "kontur memutar jauh (> 60 m)"], "4": ["#a6761d", "keluar bukit / zona"], "5": ["#ff7f00", "beda tinggi gabungan > 1 m"], "6": ["#e6c300", "datar < 14 % > 25 m"], "7": ["#984ea3", "berbalik sejajar lintasan sendiri"], "8": ["#ff00ff", "rapat 4,1–8,2 m (kanopi)"], "9": ["#7a0177", "rapat < 4,1 m"]}, "celahGrad": "#00e676,#00b7ff,#d7191c,#7f7f7f,#a6761d,#e6c300,#984ea3,#ff00ff,#7a0177", "logo": "assets/logo_dsng.png", "title": "Terrace Contour Mechanization", "team": "(KLG &amp; RNA Team)", "dem": [{"site": "JB1", "url": "data3d/JB1_dem.bin", "epsg": 32650, "x0": 475493.585, "y0": 134091.442, "cx": 3.999313, "cy": 3.995524, "nx": 2184, "ny": 782, "zmin": 97.0, "scale": 0.01, "zmax": 147.62}, {"site": "LJ2", "url": "data3d/LJ2_dem.bin", "epsg": 32650, "x0": 474637.614, "y0": 125276.578, "cx": 4.0, "cy": 3.998116, "nx": 946, "ny": 1327, "zmin": 91.0, "scale": 0.01, "zmax": 131.72}], "pw": {"salt": "LtE/y6NEYPGj3iksAuPHcg==", "iter": 200000, "iv": "uWrVedqWjx2A+oGW", "ct": "L5IDJD0XbWe+yWSOvO8onFck1y+n"}, "version": "0.3", "elevGrad": ["#01cc66", "#75e37d", "#edfb95", "#ccbe7d", "#90715d", "#ab938e", "#e7e0df"], "vrange": [92, 143], "slopeClasses": [["#fee08b", "0–14 % : Non Terrace"], ["#1a9850", "14–41 % : Terrace"], ["#d73027", "> 41 % : Conservation Area"]], "slopeBreaks": [14.0, 41.0]};
 var LS = null; try { localStorage.setItem("tk_t", "1"); localStorage.removeItem("tk_t"); LS = localStorage; } catch (e) { LS = null; }
 function num(v, d){ if (v === null || v === undefined || v === "") return "-";
   return Number(v).toLocaleString("id-ID", {minimumFractionDigits: d, maximumFractionDigits: d}); }
@@ -409,7 +419,7 @@ function isSmall(){ return window.innerWidth < 700; }
 // ---- render: canvas Leaflet hanya menerima event mouse di kanvasnya sendiri, jadi SEMUA layer interaktif memakai
 // SATU kanvas (tk_main) dan urutan gambarnya dijaga dengan bringToFront (fungsi order). Layer non-interaktif
 // (buffer aliran, buffer kanopi, outline/casing garis) di kanvas terpisah di bawahnya tanpa pointer-events.
-var ORDER = ["buf_aliran", "kontur", "batas", "kanopi", "aliran", "celah", "lin_sisip", "lin_utama", "sambungan", "titik"];
+var ORDER = ["blok", "buf_aliran", "kontur", "batas", "kanopi", "aliran", "celah", "lin_sisip", "lin_utama", "sambungan", "titik"];
 function pane(name, z){ var p = map.createPane(name); p.style.zIndex = z; return p; }
 pane("tk_buf", 402).style.pointerEvents = "none"; pane("tk_kanopi", 403).style.pointerEvents = "none";
 pane("tk_casing", 404).style.pointerEvents = "none"; pane("tk_main", 410);
@@ -425,9 +435,11 @@ function order(){ if (orderReq) return; orderReq = requestAnimationFrame(functio
 
 // ---- basemap
 var BASE = {}; var baseOn = null;
-CFG.basemaps.forEach(function(b){ BASE[b.id] = L.tileLayer(b.url, {attribution: b.attr, maxZoom: 21,
-  maxNativeZoom: b.maxNative, subdomains: b.subdomains || "abc"}); });
-function setBase(id){ if (baseOn) map.removeLayer(BASE[baseOn]); BASE[id].addTo(map); BASE[id].bringToBack(); baseOn = id; }
+CFG.basemaps.forEach(function(b){ BASE[b.id] = b.url ? L.tileLayer(b.url, {attribution: b.attr, maxZoom: 21,
+  maxNativeZoom: b.maxNative, subdomains: b.subdomains || "abc", crossOrigin: b.cors ? "anonymous" : undefined}) : null; });
+function setBase(id){ if (baseOn && BASE[baseOn]) map.removeLayer(BASE[baseOn]);
+  if (BASE[id]) { BASE[id].addTo(map); BASE[id].bringToBack(); } baseOn = id;
+  map.getContainer().classList.toggle("tk-nobase", !BASE[id]); }
 
 // ---- raster
 var RAS = {};
@@ -437,7 +449,7 @@ CFG.rasters.forEach(function(r){ RAS[r.id] = {layer: L.tileLayer(r.url, {maxZoom
 
 // ---- simbologi (mirip QGIS: Simple line / Simple fill / Simple marker), per situs, disimpan di browser
 var GK = {lin_utama: "line", lin_sisip: "line", sambungan: "line", celah: "line", aliran: "line", kontur: "line",
-          batas: "poly", kanopi: "poly", buf_aliran: "poly", titik: "point"};
+          batas: "poly", kanopi: "poly", buf_aliran: "poly", titik: "point", blok: "poly"};
 var CAT = {celah: "Warna menurut sebab", aliran: "Tebal menurut orde Strahler",
            kanopi: "Outline magenta bila status bukan OK", kontur: "Kontur indeks (tiap 2,5 m) lebih tebal"};
 var DEF = {
@@ -450,7 +462,8 @@ var DEF = {
   batas: {fill: "#ff8c00", fillOpacity: 0.06, color: "#ff8c00", weight: 2, opacity: 0.95, dash: "solid"},
   kanopi: {fill: "#a6dba0", fillOpacity: 0.18, color: "#1b7837", weight: 0.6, opacity: 1, dash: "solid", cat: true},
   buf_aliran: {fill: "#9ecae1", fillOpacity: 0.45, color: "#5aa9e6", weight: 0.5, opacity: 1, dash: "solid"},
-  titik: {fill: "#41ab5d", fillOpacity: 1, size: 3, color: "#00441b", weight: 0.6, opacity: 1}
+  titik: {fill: "#41ab5d", fillOpacity: 1, size: 3, color: "#00441b", weight: 0.6, opacity: 1},
+  blok: {fill: "#ffffff", fillOpacity: 0, color: "#ffffff", weight: 1.8, opacity: 0.95, dash: "solid"}
 };
 var DASH = {solid: null, dash: "6 4", dot: "1.5 4", dashdot: "8 4 1.5 4"};
 var DASHL = [["solid", "Solid"], ["dash", "Putus-putus"], ["dot", "Titik-titik"], ["dashdot", "Titik-garis"]];
@@ -520,14 +533,19 @@ var TIP = {
   kontur: function(p){ return "Kontur DTM " + num(p.elev, 1) + " m" + (p.mayor ? " (indeks)" : ""); }
 };
 TIP.lin_sisip = TIP.lin_utama;
+var HIDE = {fid: 1, _lx: 1, _ly: 1};
 var POP = {
+  blok: function(p){ var s = "<b>Blok " + (p.BLOK || p.blok || "") + "</b><table class='tk-pt'>";
+    Object.keys(p).forEach(function(k){ if (!HIDE[k]) s += "<tr><td>" + k + "</td><td>" + (typeof p[k] === "number" ? num(p[k], k === "OBJECTID" ? 0 : 2) : (p[k] === null ? "-" : p[k])) + "</td></tr>"; });
+    return s + "</table>"; },
   batas: function(p){ return "<b>Batas bukit teras " + p.batas_id + "</b><br>bukit " + p.hill_ids + "<br>luas "
     + num(p.luas_ha, 2) + " ha<br>" + num(p.n_pokok, 0) + " pokok, " + p.n_lintasan + " lintasan<br>SPH " + num(p.sph_bersih, 1); },
   titik: function(p){ return "<b>Pokok " + p.no_pokok + "</b> — " + p.kode + " (" + p.jenis + ")<br>palm_id " + p.palm_id
     + "<br>elevasi " + num(p.z, 2) + " m"; }
 };
 var FILE = {lin_utama: "lintasan", lin_sisip: "lintasan", sambungan: "sambungan", celah: "celah", batas: "batas_bukit",
-            titik: "titik_tanam", kanopi: "buffer_kanopi", aliran: "aliran_d8", buf_aliran: "buffer_aliran", kontur: "kontur"};
+            titik: "titik_tanam", kanopi: "buffer_kanopi", aliran: "aliran_d8", buf_aliran: "buffer_aliran", kontur: "kontur",
+            blok: "blok"};
 var FILTER = {lin_utama: function(f){ return f.properties.jenis === "UTAMA"; },
               lin_sisip: function(f){ return f.properties.jenis === "SISIP"; }};
 var cache = {};
@@ -586,18 +604,59 @@ function doApply(site, key){
   if (v && v.casing) v.casing.setStyle(function(f){ return casingSty(key, f, S); });
   if (v) syncCasing(site, key);
   var sw = SWEL[site + "/" + key]; if (sw) sw.innerHTML = swatch(key, S);
-  legendSw(key, S); saveSym(); refreshLabels();
+  legendSw(key, S); saveSym(); refreshLabels(true);
 }
 
 // ---- label Z (elevasi): lintasan utama/sisip & kontur DTM; hanya yang terlihat di layar, mulai zoom CFG.zminLabel
-var labGroup = L.layerGroup().addTo(map); var labTimer = null;
-function refreshLabels(){ clearTimeout(labTimer); labTimer = setTimeout(drawLabels, 150); }
+var labGroup = L.layerGroup().addTo(map); var labTimer = null; var labOn = {};  // key -> marker yang tampil
+// label digambar ulang SELAMA peta bergerak (dibatasi ~90 ms), hanya label di layar; yang sudah ada tidak dibuat ulang
+function refreshLabels(full){ if (full) { labGroup.clearLayers(); labOn = {}; }
+  if (labTimer) return; labTimer = setTimeout(function(){ labTimer = null; drawLabels(); }, 90); }
+// pengaturan label poligon ala QGIS (per situs), disimpan di browser
+var LDEF = {on: true, field: "BLOK", field2: "", font: "Montserrat", size: 13, color: "#ffffff", bold: true, italic: false,
+  opacity: 1, upper: false, halo: true, haloW: 1.6, haloC: "#000000", haloO: 0.9, bg: false, bgC: "#000000", bgO: 0.45,
+  minZoom: 13, dx: 0, dy: 0};
+var LKEY = "tk_lbl_v1"; var LBL = {}; var lsaved = {};
+try { lsaved = JSON.parse((LS && LS.getItem(LKEY)) || "null") || {}; } catch (e) { lsaved = {}; }
+CFG.sites.forEach(function(s){ var o = copy(LDEF); var sv = lsaved[s.id] || {};
+  Object.keys(o).forEach(function(k){ if (typeof sv[k] === typeof o[k]) o[k] = sv[k]; });
+  if (s.blokFields && s.blokFields.indexOf(o.field) < 0) o.field = s.blokFields[0] || "";
+  LBL[s.id] = o; });
+function saveLbl(){ if (!LS) return; var o = {}; Object.keys(LBL).forEach(function(s){ Object.keys(LDEF).forEach(function(k){
+  if (LBL[s][k] !== LDEF[k]) { o[s] = o[s] || {}; o[s][k] = LBL[s][k]; } }); });
+  try { LS.setItem(LKEY, JSON.stringify(o)); } catch (e) {} }
+var FONTS = {Montserrat: '"Montserrat", system-ui, sans-serif', Sans: 'Arial, Helvetica, sans-serif',
+  Serif: 'Georgia, "Times New Roman", serif', Mono: 'Consolas, "Courier New", monospace', Condensed: '"Arial Narrow", Arial, sans-serif'};
+function lblCss(o){ var sh = [];
+  if (o.halo && o.haloW > 0) { var c = rgba(o.haloC, o.haloO), w = o.haloW;
+    [[1,0],[-1,0],[0,1],[0,-1],[0.7,0.7],[-0.7,0.7],[0.7,-0.7],[-0.7,-0.7]].forEach(function(d){
+      sh.push((d[0] * w).toFixed(2) + "px " + (d[1] * w).toFixed(2) + "px 0 " + c); });
+    sh.push("0 0 " + (w * 1.5).toFixed(1) + "px " + c); }
+  return "font-family:" + (FONTS[o.font] || FONTS.Sans).replace(/"/g, "'") + ";font-size:" + o.size + "px;color:" + rgba(o.color, o.opacity) +
+    ";font-weight:" + (o.bold ? 700 : 400) + ";font-style:" + (o.italic ? "italic" : "normal") +
+    (sh.length ? ";text-shadow:" + sh.join(",") : ";text-shadow:none") +
+    (o.bg ? ";background:" + rgba(o.bgC, o.bgO) + ";padding:1px 4px;border-radius:3px" : "") +
+    (o.upper ? ";text-transform:uppercase" : ""); }
+function lblText(o, p){ var a = p[o.field]; var t = a === undefined || a === null ? "" : (typeof a === "number" ? num(a, 2) : String(a));
+  if (o.field2 && p[o.field2] !== undefined && p[o.field2] !== null) {
+    var b = p[o.field2]; t += "<br>" + (typeof b === "number" ? num(b, 2) : String(b)); }
+  return t; }
 function drawLabels(){
-  labGroup.clearLayers();
-  var z = map.getZoom(); if (z < CFG.zminLabel) return;
-  var b = map.getBounds().pad(0.05);
+  var z = map.getZoom(); var b = map.getBounds().pad(0.05); var want = {};
+  function put(key, ll, mk){ want[key] = 1; if (!labOn[key]) { var m = mk(); labOn[key] = m; labGroup.addLayer(m); } }
   CFG.sites.forEach(function(s){ s.layers.forEach(function(l){
-    var v = VL[s.id][l.key]; if (!l.labFile || !v.lab || !want(v)) return;
+    var v = VL[s.id][l.key];
+    if (l.key === "blok") {  // label poligon blok (field pilihan pengguna)
+      var o = LBL[s.id]; if (!o.on || !v.on || !v.data || z < o.minZoom || !o.field) return;
+      var css = lblCss(o);
+      v.data.features.forEach(function(f, i){ var p = f.properties; if (p._lx === undefined) return;
+        var ll = [p._ly, p._lx]; if (!b.contains(ll)) return;
+        put("B/" + s.id + "/" + i, ll, function(){ return L.marker(ll, {pane: "tk_label", interactive: false, keyboard: false,
+          icon: L.divIcon({className: "tk-lab tk-labb", iconSize: null, html: '<span style="transform:translate(calc(-50% + ' + o.dx +
+            'px),calc(-50% + ' + o.dy + 'px));text-align:center;line-height:1.15;' + css + '">' + lblText(o, p) + '</span>'})}); }); });
+      return; }
+    if (z < CFG.zminLabel) return;
+    if (!l.labFile || !v.lab || !want_(v)) return;
     if (!v.labData) {
       if (!v.labBusy) { v.labBusy = true; setStatus(1);
         load(s.id, l.labFile).then(function(d){ v.labData = d; v.labBusy = false; setStatus(-1); refreshLabels(); })
@@ -608,20 +667,24 @@ function drawLabels(){
       var p = fs[i].properties; if (l.labFilter && p.j !== l.labFilter) continue;
       if (l.key === "kontur" && !p.m && z < CFG.zminLabel + 2) continue;  // zoom 16-17: hanya kontur indeks
       var c = fs[i].geometry.coordinates; if (!b.contains([c[1], c[0]])) continue;
-      labGroup.addLayer(L.marker([c[1], c[0]], {pane: "tk_label", interactive: false, keyboard: false,
-        icon: L.divIcon({className: "tk-lab", iconSize: null,
-          html: '<span style="transform:translate(-50%,-50%) rotate(' + (-p.a) + 'deg);color:' + S.color + '">' + num(p.z, 1) + '</span>'})}));
+      (function(p, c){ put("Z/" + s.id + "/" + l.key + "/" + i, null, function(){
+        return L.marker([c[1], c[0]], {pane: "tk_label", interactive: false, keyboard: false,
+          icon: L.divIcon({className: "tk-lab", iconSize: null,
+            html: '<span style="transform:translate(-50%,-50%) rotate(' + (-p.a) + 'deg);color:' + S.color + '">' + num(p.z, 1) + '</span>'})}); }); })(p, c);
       n++; }
   }); });
+  Object.keys(labOn).forEach(function(k){ if (!want[k]) { labGroup.removeLayer(labOn[k]); delete labOn[k]; } });
 }
-map.on("moveend", refreshLabels);
+function want_(v){ return want(v); }
+map.on("move", function(){ refreshLabels(); });
+map.on("moveend", function(){ refreshLabels(); });
 var lastZF = zf();
 map.on("zoomend", function(){
   CFG.sites.forEach(function(s){ s.layers.forEach(function(l){ if (l.minZoom) refresh(s.id, l.key); }); });
   var f = zf(); if (f !== lastZF) { lastZF = f;
     CFG.sites.forEach(function(s){ var v = VL[s.id].titik; if (v && v.layer) { var S = SYM[s.id].titik;
       v.layer.eachLayer(function(m){ m.setRadius(rad(S)); }); } }); }
-  updGate(); refreshLabels(); });
+  updGate(); refreshLabels(true); });
 
 // ---- panel: dock = sembunyikan jadi ikon
 var ICON = {
@@ -693,6 +756,40 @@ function renderEditor(site, key, holder){
   var cl = el("button", null, "Tutup"); cl.type = "button"; cl.onclick = closeEditor;
   bt.appendChild(rs); bt.appendChild(cl); box.appendChild(bt); holder.appendChild(box);
 }
+// editor label poligon ala QGIS: Single labels -> Text / Formatting / Buffer (halo) / Background / Placement / Rendering
+function renderLblEditor(site, holder){
+  holder.innerHTML = ""; var o = LBL[site]; var sc = CFG.sites.filter(function(x){ return x.id === site; })[0];
+  var box = el("div", "tk-ed"); box.appendChild(el("div", "tk-eh", "Label — Single labels"));
+  function ch(){ saveLbl(); refreshLabels(true); }
+  function fld(lab, input){ var r = el("label", "tk-f"); r.appendChild(el("span", null, lab)); r.appendChild(input); box.appendChild(r); return r; }
+  function sub(t){ box.appendChild(el("div", "tk-es", t)); }
+  function chk(p){ var i = el("input"); i.type = "checkbox"; i.checked = !!o[p]; i.onchange = function(){ o[p] = i.checked; ch(); }; return i; }
+  function color(p){ var i = el("input"); i.type = "color"; i.value = o[p]; i.oninput = function(){ o[p] = i.value; ch(); }; return i; }
+  function range(p, mn, mx, st, d){ var w = el("span", "tk-rg"); var i = el("input"); i.type = "range";
+    i.min = mn; i.max = mx; i.step = st; i.value = o[p]; var u = el("output", null, num(o[p], d));
+    i.oninput = function(){ o[p] = parseFloat(i.value); u.textContent = num(o[p], d); ch(); };
+    w.appendChild(i); w.appendChild(u); return w; }
+  function sel(p, opts){ var se = el("select"); opts.forEach(function(x){ var op = el("option", null, x[1]); op.value = x[0]; se.appendChild(op); });
+    se.value = o[p]; se.onchange = function(){ o[p] = se.value; ch(); }; return se; }
+  var fl = (sc.blokFields || []).map(function(f){ return [f, f]; });
+  fld("Tampilkan label", chk("on"));
+  sub("Text"); fld("Field label", sel("field", fl)); fld("Field baris 2", sel("field2", [["", "(tidak ada)"]].concat(fl)));
+  fld("Font", sel("font", Object.keys(FONTS).map(function(f){ return [f, f]; })));
+  fld("Ukuran (px)", range("size", 7, 32, 0.5, 1)); fld("Warna teks", color("color"));
+  fld("Opacity teks", range("opacity", 0, 1, 0.05, 2)); fld("Tebal (bold)", chk("bold")); fld("Miring (italic)", chk("italic"));
+  fld("Huruf besar semua", chk("upper"));
+  sub("Buffer (halo)"); fld("Gambar halo", chk("halo")); fld("Ukuran halo (px)", range("haloW", 0, 6, 0.1, 1));
+  fld("Warna halo", color("haloC")); fld("Opacity halo", range("haloO", 0, 1, 0.05, 2));
+  sub("Background"); fld("Kotak latar", chk("bg")); fld("Warna latar", color("bgC")); fld("Opacity latar", range("bgO", 0, 1, 0.05, 2));
+  sub("Placement & rendering"); fld("Geser X (px)", range("dx", -60, 60, 1, 0)); fld("Geser Y (px)", range("dy", -60, 60, 1, 0));
+  fld("Tampil mulai zoom", range("minZoom", 10, 20, 1, 0));
+  box.appendChild(el("div", "tk-hint", "Posisi = pole of inaccessibility poligon (seperti QGIS)."));
+  var bt = el("div", "tk-eb"); var rs = el("button", null, "Reset"); rs.type = "button";
+  rs.onclick = function(){ LBL[site] = copy(LDEF); if (sc.blokFields && sc.blokFields.indexOf(LBL[site].field) < 0) LBL[site].field = sc.blokFields[0] || "";
+    ch(); renderLblEditor(site, holder); };
+  var cl = el("button", null, "Tutup"); cl.type = "button"; cl.onclick = closeEditor;
+  bt.appendChild(rs); bt.appendChild(cl); box.appendChild(bt); holder.appendChild(box);
+}
 function layerRow(det, s, l, members){
   var v = VL[s.id][l.key];
   var row = el("div", "tk-row"); var lab = el("label", "tk-item"); var cb = el("input"); cb.type = "checkbox"; cb.checked = v.on;
@@ -704,12 +801,18 @@ function layerRow(det, s, l, members){
   if (l.labFile) { var zb = el("button", "tk-z", "Z"); zb.type = "button";
     zb.title = "Label Z elevasi on/off (tampil mulai zoom " + CFG.zminLabel + ")"; zb.setAttribute("aria-pressed", "false");
     zb.onclick = function(){ v.lab = !v.lab; zb.classList.toggle("on", v.lab); zb.setAttribute("aria-pressed", String(v.lab));
-      refreshLabels(); };
+      refreshLabels(true); };
     tools.appendChild(zb); }
+  var holder = el("div", "tk-ed-h");
+  if (l.key === "blok") { var ab = el("button", "tk-z tk-ab", "Ab"); ab.type = "button";
+    ab.title = "Label: field, warna, ukuran, halo, latar (seperti label QGIS)";
+    ab.onclick = function(){ var same = edOpen && edOpen.holder === holder && edOpen.btn === ab; closeEditor(); if (same) return;
+      edOpen = {holder: holder, btn: ab}; ab.classList.add("on"); renderLblEditor(s.id, holder); };
+    tools.appendChild(ab); }
   var eb = el("button", "tk-eb-b", ICON.style); eb.type = "button"; eb.title = "Simbologi: warna, ketebalan, outline, opacity";
   tools.appendChild(eb); row.appendChild(tools); det.appendChild(row);
-  var holder = el("div", "tk-ed-h"); det.appendChild(holder);
-  eb.onclick = function(){ var same = edOpen && edOpen.holder === holder; closeEditor(); if (same) return;
+  det.appendChild(holder);
+  eb.onclick = function(){ var same = edOpen && edOpen.holder === holder && edOpen.btn === eb; closeEditor(); if (same) return;
     edOpen = {holder: holder, btn: eb}; eb.classList.add("on"); renderEditor(s.id, l.key, holder); };
   cb.onchange = function(){ v.on = cb.checked; refresh(s.id, l.key); syncGroups(); };
   members.push(cb);
@@ -718,7 +821,7 @@ var Panel = L.Control.extend({options: {position: "topright"}, onAdd: function()
   var box = el("div", "tk-panel tk-layers"); var body = el("div", "tk-body"); box.appendChild(body);
   L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
   var bs = section(body, "Basemap", true);
-  CFG.basemaps.forEach(function(b){ var row = el("label", "tk-item tk-ind"); var r = el("input"); r.type = "radio"; r.name = "tk-base";
+  CFG.basemaps.forEach(function(b){ var row = el("label", "tk-item tk-ind"); var r = el("input"); r.type = "radio"; r.name = "tk-base"; r.value = b.id;
     r.checked = b.on; r.onchange = function(){ setBase(b.id); }; row.appendChild(r); row.appendChild(el("span", null, "Basemap : " + b.name));
     bs.appendChild(row); if (b.on) setBase(b.id); });
   CFG.sites.forEach(function(s){ var members = [];
@@ -735,8 +838,11 @@ var Panel = L.Control.extend({options: {position: "topright"}, onAdd: function()
     lab.appendChild(cb); lab.appendChild(el("span", "tk-lt", r.name)); row.appendChild(lab); row.appendChild(sl); rd.appendChild(row);
     rm.push(cb); });
   var inf = section(body, "Info & layanan", false);
-  inf.appendChild(el("div", "tk-links", '<a href="rilis.html" target="_blank" rel="noopener">Dokumentasi rilis</a>' +
-    '<a href="layanan.html" target="_blank" rel="noopener">URL QGIS / ArcGIS (WMTS, XYZ, GeoJSON, unduh)</a>'));
+  var lk = el("div", "tk-links", '<a href="rilis.html" target="_blank" data-pw="1">&#128274; Dokumentasi rilis</a>' +
+    '<a href="layanan.html" target="_blank" data-pw="1">&#128274; URL layanan peta untuk QGIS, ArcGIS Pro &amp; ArcMap</a>');
+  lk.querySelectorAll("a[data-pw]").forEach(function(a){ a.onclick = function(e){
+    if (window.TKX && window.TKX.openProtected) { e.preventDefault(); window.TKX.openProtected(a.getAttribute("href"), a.textContent); } }; });
+  inf.appendChild(lk);
   var rsa = el("button", "tk-reset", "Reset semua simbologi"); rsa.type = "button";
   rsa.onclick = function(){ closeEditor(); CFG.sites.forEach(function(s){ Object.keys(DEF).forEach(function(k){
     SYM[s.id][k] = copy(DEF[k]); if (VL[s.id][k]) doApply(s.id, k); }); }); };
@@ -788,10 +894,15 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeRight
 CFG.sites.forEach(function(s){ s.layers.forEach(function(l){ refresh(s.id, l.key); }); });
 CFG.rasters.forEach(function(r){ if (RAS[r.id].on) RAS[r.id].layer.addTo(map); });
 syncGroups(); updGate();
-window.TK = {map: map, VL: VL, SYM: SYM, refresh: refresh, drawLabels: drawLabels, labGroup: labGroup};  // untuk uji
+window.TK = {map: map, VL: VL, SYM: SYM, DEF: DEF, GK: GK, CFG: CFG, LBL: LBL, refresh: refresh, drawLabels: drawLabels,
+  refreshLabels: refreshLabels, labGroup: labGroup, load: load, applyStyle: applyStyle, setBase: setBase, BASE: BASE,
+  baseOn: function(){ return baseOn; }, RAS: RAS, el: el, num: num, rgba: rgba, swatch: swatch, section: section,
+  dock: dock, DOCK: DOCK, ICON: ICON, isSmall: isSmall, placeRight: placeRight, FILE: FILE, FILTER: FILTER,
+  panelBody: document.querySelector(".tk-layers .tk-body"), LS: LS, lblCss: lblCss, lblText: lblText, sty: sty};
+document.dispatchEvent(new Event("tk-ready"));
 })();
     
-            map_65cb76f2c02c1b3e1662ba36819e418b.fitBounds(
+            map_0a019cac36fb889f18bde4144ff36636.fitBounds(
                 [[1.0854053201806475, 116.77202542194306], [1.213166830520632, 116.85824004079794]],
                 {}
             );

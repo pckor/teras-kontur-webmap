@@ -1,0 +1,139 @@
+/* Terrace Contour Mechanization — gaya alat tambahan & tema (rev 0.3) */
+:root {--tk-bg: rgba(255,255,255,.97); --tk-fg: #222; --tk-sub: #0b3d2a; --tk-acc: #1f8f4e; --tk-acc-fg: #fff; --tk-bd: #d6e0d9;
+  --tk-in: #fff; --tk-ed: #f6fbf7; --tk-btn: #fafafa; --tk-mapbg: #f2f2ee;}
+html[data-tk-theme="dark"] {--tk-bg: rgba(14,14,14,.96); --tk-fg: #ececec; --tk-sub: #ffd400; --tk-acc: #ffd400; --tk-acc-fg: #000; --tk-bd: #3a3a3a;
+  --tk-in: #1e1e1e; --tk-ed: #191919; --tk-btn: #262626; --tk-mapbg: #000;}
+html[data-tk-theme="sawit"] {--tk-bg: rgba(8,52,35,.96); --tk-fg: #eafff1; --tk-sub: #b9f37a; --tk-acc: #8bd346; --tk-acc-fg: #062b1c; --tk-bd: #1e5a40;
+  --tk-in: #0e4430; --tk-ed: #0c3d2a; --tk-btn: #11523a; --tk-mapbg: #0b2a1d;}
+html[data-tk-theme="ocean"] {--tk-bg: rgba(10,34,58,.96); --tk-fg: #e7f3ff; --tk-sub: #7fd3ff; --tk-acc: #29b6f6; --tk-acc-fg: #04223a; --tk-bd: #1f4b73;
+  --tk-in: #0f2f4f; --tk-ed: #0d2a47; --tk-btn: #143a60; --tk-mapbg: #061a2c;}
+html[data-tk-theme="sepia"] {--tk-bg: rgba(248,240,224,.97); --tk-fg: #3b2f1e; --tk-sub: #7a4b12; --tk-acc: #a0651b; --tk-acc-fg: #fff; --tk-bd: #dcc9a6;
+  --tk-in: #fffaf0; --tk-ed: #f3e7cf; --tk-btn: #f6ecd8; --tk-mapbg: #efe4cc;}
+html[data-tk-theme="contrast"] {--tk-bg: #fff; --tk-fg: #000; --tk-sub: #000; --tk-acc: #000; --tk-acc-fg: #fff; --tk-bd: #000;
+  --tk-in: #fff; --tk-ed: #fff; --tk-btn: #fff; --tk-mapbg: #fff;}
+
+/* tema diterapkan ke panel, legenda, editor, kartu alat, popup, kontrol leaflet */
+.tk-panel, .tk-card, .tk-mbox {background: var(--tk-bg) !important; color: var(--tk-fg) !important;}
+.tk-head {border-bottom-color: var(--tk-bd) !important;}
+.tk-ico, .tk-eh, .tk-es, .tk-sec summary, .tk-legend .lg-t, .tkc-h b {color: var(--tk-sub) !important;}
+.tk-btn, .tk-z, .tk-eb-b, .tk-eb button, .tk-reset, .tk-card button, .tk-mbox button {background: var(--tk-btn); color: var(--tk-fg); border-color: var(--tk-bd);}
+.tk-z.on, .tk-card button.on {background: var(--tk-acc) !important; color: var(--tk-acc-fg) !important; border-color: var(--tk-acc) !important;}
+.tk-ed {background: var(--tk-ed) !important; border-color: var(--tk-bd) !important;}
+.tk-panel input, .tk-panel select, .tk-card input, .tk-card select {background: var(--tk-in); color: var(--tk-fg); border: 1px solid var(--tk-bd); border-radius: 4px;}
+.tk-panel input[type=checkbox], .tk-panel input[type=radio], .tk-panel input[type=range], .tk-card input[type=checkbox] {accent-color: var(--tk-acc);}
+.tk-links a {color: var(--tk-sub) !important;}
+html[data-tk-theme] .leaflet-bar a, html[data-tk-theme] .leaflet-bar a:hover {background-color: var(--tk-bg); color: var(--tk-fg); border-bottom-color: var(--tk-bd);}
+html[data-tk-theme] .leaflet-popup-content-wrapper, html[data-tk-theme] .leaflet-popup-tip,
+html[data-tk-theme] .leaflet-tooltip {background: var(--tk-bg); color: var(--tk-fg);}
+.leaflet-container.tk-nobase {background: var(--tk-mapbg) !important;}
+html[data-tk-theme="contrast"] .tk-panel, html[data-tk-theme="contrast"] .tk-card {border: 2px solid #000;}
+html[data-tk-theme="dark"] .tk-note.tk-ok, html[data-tk-theme="ocean"] .tk-note.tk-ok, html[data-tk-theme="sawit"] .tk-note.tk-ok {color: #888;}
+
+/* toolbar kiri */
+.tk-tb a.tk-tbb {display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; color: #333;}
+.tk-tb a.tk-tbb.on {background: var(--tk-acc) !important; color: var(--tk-acc-fg) !important;}
+/* kartu alat (ukur, cari, cetak) */
+.tk-card {position: absolute; left: 54px; top: 10px; z-index: 1001; width: 330px; max-width: calc(100% - 70px); max-height: calc(100% - 20px);
+  overflow: auto; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.35); padding: 6px 9px 9px; display: none;
+  font: 12.5px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; box-sizing: border-box;}
+.tk-card.show {display: block;}
+.tkc-h {display: flex; align-items: center; gap: 6px; font-size: 13.5px; margin-bottom: 5px;}
+.tkc-h span {display: inline-flex; color: var(--tk-sub);} .tkc-h b {flex: 1;}
+.tkc-x {border: 0 !important; background: none !important; font-size: 20px; line-height: 1; cursor: pointer; color: var(--tk-fg) !important; padding: 0 4px;}
+.tk-card button {border: 1px solid var(--tk-bd); border-radius: 5px; padding: 4px 8px; cursor: pointer; font-size: 12px;}
+.tkm-modes {display: flex; gap: 4px; flex-wrap: wrap;} .tkm-modes button {flex: 1 1 auto;}
+.tkm-help {margin: 6px 0; font-size: 11.5px; opacity: .85;}
+.tkm-act {display: flex; gap: 4px; flex-wrap: wrap; margin: 4px 0;}
+.tkm-live {margin: 4px 0;}
+.tkm-t {border-collapse: collapse; width: 100%; margin: 2px 0 4px; font-size: 12px;}
+.tkm-t td {padding: 2px 4px; border-bottom: 1px solid var(--tk-bd); vertical-align: top;} .tkm-t td:first-child {opacity: .8; width: 42%;}
+.tkm-list {margin-top: 6px; border-top: 1px solid var(--tk-bd); padding-top: 4px;}
+.tkm-it {border: 1px solid var(--tk-bd); border-radius: 6px; padding: 4px 6px; margin: 5px 0;}
+.tkm-ih {display: flex; align-items: center; gap: 4px;} .tkm-ih .tkm-n {font-weight: 700; flex: 1;}
+.tkm-ih button {padding: 0 6px !important; font-size: 13px !important;}
+.tkm-sw {width: 14px; height: 10px; border: 1px solid #000; border-radius: 2px;}
+.tkm-empty {opacity: .6; font-size: 11.5px;} .tkm-foot {text-align: right; margin-top: 4px;}
+.tkm-lab span {position: absolute; transform: translate(-50%, -150%); white-space: nowrap; background: rgba(0,0,0,.78); color: #fff;
+  font: 700 11.5px/1 system-ui, sans-serif; padding: 3px 6px; border-radius: 4px; pointer-events: none;}
+.leaflet-container.tk-measuring, .leaflet-container.tk-measuring .leaflet-interactive {cursor: crosshair !important;}
+.tk-measuring .leaflet-tk_main-pane {pointer-events: none !important;}
+/* cari */
+.tkf-r {display: flex; gap: 4px;} .tkf-r select {max-width: 90px;} .tkf-r input {flex: 1; min-width: 0; padding: 4px 6px;}
+.tkf-res {margin-top: 6px; max-height: 220px; overflow: auto;} .tkf-res a {display: block; padding: 3px 2px; color: var(--tk-sub); text-decoration: none; border-bottom: 1px solid var(--tk-bd);}
+.tkf-no {color: #d32f2f; font-weight: 600;}
+/* modal password */
+.tk-modal {position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 5000; display: flex; align-items: center; justify-content: center;}
+.tk-mbox {width: 340px; max-width: calc(100vw - 30px); border-radius: 10px; padding: 10px 14px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.4);
+  font: 13px/1.45 system-ui, sans-serif;}
+.tk-mbox form {display: flex; gap: 6px;} .tk-mbox input {flex: 1; padding: 6px 8px; font-size: 14px; border: 1px solid var(--tk-bd); border-radius: 6px;
+  background: var(--tk-in); color: var(--tk-fg);}
+.tk-mbox button[type=submit] {background: var(--tk-acc); color: var(--tk-acc-fg); border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 700; cursor: pointer;}
+.tkp-m {color: #d32f2f; font-weight: 600; min-height: 1.3em; margin: 6px 0 0;}
+.tk-busy {position: fixed; inset: 0; z-index: 6000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.35);}
+.tk-busy div {background: #fff; padding: 12px 18px; border-radius: 8px; font: 600 14px system-ui, sans-serif;}
+/* cetak */
+.tkp .tk-f {display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 3px 0;}
+.tkp .tk-f input:not([type=checkbox]), .tkp .tk-f select {width: 175px; padding: 3px 5px;}
+.pp-c {display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0;} .pp-i {font-size: 11.5px; opacity: .85; margin: 4px 0;}
+html.tk-printing .tkp {display: block; position: fixed; left: 10px; top: 10px; width: 300px; z-index: 4000; max-height: calc(100vh - 20px);}
+html.tk-printing body {background: #6b6f6d;}
+html.tk-printing .tk-print-map {box-shadow: 0 4px 24px rgba(0,0,0,.5); background: #fff;}
+html.tk-printing .tk-print-map .leaflet-control-container .leaflet-top, html.tk-printing .tk-print-map .leaflet-control-container .leaflet-bottom.leaflet-right,
+html.tk-printing .tk-print-map .tk-hdr, html.tk-printing .tk-print-map .tk-card, html.tk-printing .tk-print-map .leaflet-control-scale {display: none !important;}
+.tkp-deco {position: absolute; inset: 0; z-index: 1200; pointer-events: none; font-family: Arial, Helvetica, sans-serif; color: #000;}
+.tkp-ttl {position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.92); padding: 5px 10px;
+  border-radius: 6px; border: 1px solid #555;}
+.tkp-ttl img {height: 38px;} .tkp-t1 {font: 800 17px/1.15 "Montserrat", Arial, sans-serif; color: #000;
+  text-shadow: -1px 0 0 #FFD400, 1px 0 0 #FFD400, 0 -1px 0 #FFD400, 0 1px 0 #FFD400, -.7px -.7px 0 #FFD400, .7px .7px 0 #FFD400, -.7px .7px 0 #FFD400, .7px -.7px 0 #FFD400;}
+.tkp-t2 {font: 600 11px Arial, sans-serif; color: #000;}
+.tkp-n {position: absolute; right: 12px; top: 10px; background: rgba(255,255,255,.85); border-radius: 6px; padding: 2px 4px;}
+.tkp-lg {position: absolute; right: 8px; bottom: 30px; max-width: 250px; max-height: 62%; overflow: hidden; background: rgba(255,255,255,.93);
+  border: 1px solid #555; border-radius: 6px; padding: 5px 8px; font: 10.5px/1.3 Arial, sans-serif;}
+.tkp-lg .lg-r {display: flex; align-items: center; gap: 5px;} .tkp-lg .lg-t {font-weight: 700; margin-top: 3px;}
+.tkp-sb {position: absolute; left: 10px; bottom: 28px; background: rgba(255,255,255,.9); padding: 4px 8px; border-radius: 5px; border: 1px solid #555;
+  font: 10.5px Arial, sans-serif;}
+.tkp-bar {display: flex; height: 7px; border: 1px solid #000;} .tkp-bar span {flex: 1; background: #000;} .tkp-bar span + span {background: #fff;}
+.tkp-bl {display: flex; justify-content: space-between;} .tkp-sc {font-weight: 700; margin-top: 1px;}
+.tkp-g {position: absolute; font: 9.5px Arial, sans-serif; background: rgba(255,255,255,.85); padding: 0 3px;}
+.tkp-gw {left: 2px; top: 50%;} .tkp-ge {right: 2px; top: 50%;} .tkp-gs {bottom: 2px; left: 45%;} .tkp-gn {top: 2px; left: 45%;}
+.tkp-ft {position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.92); border-top: 1px solid #555; font: 9.5px Arial, sans-serif;
+  text-align: center; padding: 2px;}
+@media print {
+  html.tk-printing body {background: #fff !important;}
+  html.tk-printing body > *:not(.folium-map):not(.leaflet-container) {display: none !important;}
+  html.tk-printing .tkp, html.tk-printing .tk-modal {display: none !important;}
+  html.tk-printing .tk-print-map {position: absolute !important; box-shadow: none !important;}
+  .leaflet-control-attribution {font-size: 7px;}
+}
+/* 3D */
+.tk3 {position: fixed; inset: 0; z-index: 2500; background: var(--tk-mapbg); display: none; font: 12.5px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;}
+.tk3.show {display: block;}
+.tk3 canvas.tk3-cv {position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none;}
+.tk3-bar {position: absolute; left: 50%; transform: translateX(-50%); top: 8px; display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;
+  background: var(--tk-bg); color: var(--tk-fg); padding: 5px 7px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.35); max-width: calc(100% - 20px); z-index: 3;}
+.tk3-bar button, .tk3-bar select {border: 1px solid var(--tk-bd); background: var(--tk-btn); color: var(--tk-fg); border-radius: 6px; padding: 4px 9px; cursor: pointer;
+  font: 600 12px system-ui, sans-serif;}
+.tk3-bar button.on {background: var(--tk-acc); color: var(--tk-acc-fg); border-color: var(--tk-acc);}
+.tk3-side {position: absolute; right: 8px; top: 58px; width: 270px; max-height: calc(100% - 110px); overflow: auto; background: var(--tk-bg); color: var(--tk-fg);
+  border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.35); padding: 6px 9px; z-index: 3;}
+.tk3-side.min .tk3-sb {display: none;} .tk3-side h4 {margin: 6px 0 3px; color: var(--tk-sub); font-size: 12.5px;}
+.tk3-side label {display: flex; align-items: center; gap: 5px; margin: 2px 0;} .tk3-side input[type=range] {flex: 1;}
+.tk3-side .tk3-hd {display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer;} .tk3-side .tk3-hd span {flex: 1;}
+.tk3-sw {display: inline-block; width: 16px; height: 4px; border-radius: 2px;}
+.tk3-st {position: absolute; left: 0; right: 0; bottom: 0; background: var(--tk-bg); color: var(--tk-fg); padding: 3px 10px; font: 11.5px/1.4 Consolas, monospace;
+  display: flex; gap: 14px; flex-wrap: wrap; z-index: 3;}
+.tk3-labs {position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2;}
+.tk3-labs div {position: absolute; white-space: nowrap; transform: translate(-50%, -50%); font: 700 11px/1 system-ui, sans-serif;}
+.tk3-meas {position: absolute; left: 8px; top: 58px; width: 300px; max-width: calc(100% - 16px); max-height: calc(100% - 110px); overflow: auto;
+  background: var(--tk-bg); color: var(--tk-fg); border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.35); padding: 6px 9px; display: none; z-index: 3;}
+.tk3-meas.show {display: block;} .tk3-meas button {border: 1px solid var(--tk-bd); background: var(--tk-btn); color: var(--tk-fg); border-radius: 5px; padding: 3px 7px; cursor: pointer;}
+.tk3-meas button.on {background: var(--tk-acc); color: var(--tk-acc-fg);}
+.tk3-msg {position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--tk-bg); color: var(--tk-fg); padding: 12px 18px;
+  border-radius: 8px; font-weight: 600; z-index: 4; box-shadow: 0 2px 10px rgba(0,0,0,.35);}
+@media (max-width: 760px) {
+  .tk-card {left: 50px; width: auto; right: 8px; max-height: calc(100% - 130px); top: auto; bottom: 26px;}
+  .tk3-side {width: auto; left: 8px; right: 8px; top: auto; bottom: 26px; max-height: 45%;}
+  .tk3-meas {top: auto; bottom: 26px; max-height: 45%;}
+  .tk3-bar {width: max-content; max-width: calc(100% - 12px); flex-wrap: nowrap; overflow-x: auto; gap: 3px; padding: 4px;}
+  .tk3-bar button, .tk3-bar select {padding: 4px 5px; font-size: 11px; white-space: nowrap;}
+}
