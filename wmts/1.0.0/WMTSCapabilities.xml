@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Capabilities xmlns="http://www.opengis.net/wmts/1.0" xmlns:ows="http://www.opengis.net/ows/1.1"
+  xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.opengis.net/wmts/1.0 http://schemas.opengis.net/wmts/1.0/wmtsGetCapabilities_response.xsd"
+  version="1.0.0">
+  <ows:ServiceIdentification><ows:Title>Terrace Contour Mechanization (KLG &amp; RNA Team) — WMTS</ows:Title>
+    <ows:ServiceType>OGC WMTS</ows:ServiceType><ows:ServiceTypeVersion>1.0.0</ows:ServiceTypeVersion></ows:ServiceIdentification>
+  <ows:OperationsMetadata><ows:Operation name="GetCapabilities"><ows:DCP><ows:HTTP>
+    <ows:Get xlink:href="https://pckor.github.io/teras-kontur-webmap/wmts/WMTSCapabilities.xml"><ows:Constraint name="GetEncoding"><ows:AllowedValues><ows:Value>RESTful</ows:Value></ows:AllowedValues></ows:Constraint></ows:Get>
+  </ows:HTTP></ows:DCP></ows:Operation><ows:Operation name="GetTile"><ows:DCP><ows:HTTP>
+    <ows:Get xlink:href="https://pckor.github.io/teras-kontur-webmap/tiles/"><ows:Constraint name="GetEncoding"><ows:AllowedValues><ows:Value>RESTful</ows:Value></ows:AllowedValues></ows:Constraint></ows:Get>
+  </ows:HTTP></ows:DCP></ows:Operation></ows:OperationsMetadata>
+  <Contents>
+  <Layer>
+    <ows:Title>Desain teras kontur (lintasan, sambungan, batas bukit, aliran D8, titik tanam)</ows:Title>
+    <ows:WGS84BoundingBox><ows:LowerCorner>116.772031 1.085406</ows:LowerCorner><ows:UpperCorner>116.858232 1.213162</ows:UpperCorner></ows:WGS84BoundingBox>
+    <ows:Identifier>teras</ows:Identifier>
+    <Style isDefault="true"><ows:Identifier>default</ows:Identifier></Style>
+    <Format>image/png</Format>
+    <TileMatrixSetLink><TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      <TileMatrixSetLimits>
+        <TileMatrixLimits><TileMatrix>13</TileMatrix><MinTileRow>4068</MinTileRow>
+          <MaxTileRow>4071</MaxTileRow><MinTileCol>6753</MinTileCol>
+          <MaxTileCol>6755</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>14</TileMatrix><MinTileRow>8136</MinTileRow>
+          <MaxTileRow>8142</MaxTileRow><MinTileCol>13506</MinTileCol>
+          <MaxTileCol>13510</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>15</TileMatrix><MinTileRow>16273</MinTileRow>
+          <MaxTileRow>16285</MaxTileRow><MinTileCol>27012</MinTileCol>
+          <MaxTileCol>27020</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>16</TileMatrix><MinTileRow>32547</MinTileRow>
+          <MaxTileRow>32570</MaxTileRow><MinTileCol>54025</MinTileCol>
+          <MaxTileCol>54041</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>17</TileMatrix><MinTileRow>65094</MinTileRow>
+          <MaxTileRow>65140</MaxTileRow><MinTileCol>108051</MinTileCol>
+          <MaxTileCol>108082</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>18</TileMatrix><MinTileRow>130188</MinTileRow>
+          <MaxTileRow>130281</MaxTileRow><MinTileCol>216102</MinTileCol>
+          <MaxTileCol>216165</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>19</TileMatrix><MinTileRow>260377</MinTileRow>
+          <MaxTileRow>260563</MaxTileRow><MinTileCol>432205</MinTileCol>
+          <MaxTileCol>432331</MaxTileCol></TileMatrixLimits>
+      </TileMatrixSetLimits></TileMatrixSetLink>
+    <ResourceURL format="image/png" resourceType="tile" template="https://pckor.github.io/teras-kontur-webmap/tiles/teras/{TileMatrix}/{TileCol}/{TileRow}.png"/>
+  </Layer>
+  <Layer>
+    <ows:Title>Elevasi DTM LiDAR</ows:Title>
+    <ows:WGS84BoundingBox><ows:LowerCorner>116.772031 1.085406</ows:LowerCorner><ows:UpperCorner>116.858232 1.213162</ows:UpperCorner></ows:WGS84BoundingBox>
+    <ows:Identifier>elevasi</ows:Identifier>
+    <Style isDefault="true"><ows:Identifier>default</ows:Identifier></Style>
+    <Format>image/png</Format>
+    <TileMatrixSetLink><TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      <TileMatrixSetLimits>
+        <TileMatrixLimits><TileMatrix>11</TileMatrix><MinTileRow>1017</MinTileRow>
+          <MaxTileRow>1017</MaxTileRow><MinTileCol>1688</MinTileCol>
+          <MaxTileCol>1688</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>12</TileMatrix><MinTileRow>2034</MinTileRow>
+          <MaxTileRow>2035</MaxTileRow><MinTileCol>3376</MinTileCol>
+          <MaxTileCol>3377</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>13</TileMatrix><MinTileRow>4068</MinTileRow>
+          <MaxTileRow>4071</MaxTileRow><MinTileCol>6753</MinTileCol>
+          <MaxTileCol>6755</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>14</TileMatrix><MinTileRow>8136</MinTileRow>
+          <MaxTileRow>8142</MaxTileRow><MinTileCol>13506</MinTileCol>
+          <MaxTileCol>13510</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>15</TileMatrix><MinTileRow>16273</MinTileRow>
+          <MaxTileRow>16285</MaxTileRow><MinTileCol>27012</MinTileCol>
+          <MaxTileCol>27020</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>16</TileMatrix><MinTileRow>32547</MinTileRow>
+          <MaxTileRow>32570</MaxTileRow><MinTileCol>54025</MinTileCol>
+          <MaxTileCol>54041</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>17</TileMatrix><MinTileRow>65094</MinTileRow>
+          <MaxTileRow>65140</MaxTileRow><MinTileCol>108051</MinTileCol>
+          <MaxTileCol>108082</MaxTileCol></TileMatrixLimits>
+      </TileMatrixSetLimits></TileMatrixSetLink>
+    <ResourceURL format="image/png" resourceType="tile" template="https://pckor.github.io/teras-kontur-webmap/tiles/elevasi/{TileMatrix}/{TileCol}/{TileRow}.png"/>
+  </Layer>
+  <Layer>
+    <ows:Title>Slope gradient % (kelas lereng)</ows:Title>
+    <ows:WGS84BoundingBox><ows:LowerCorner>116.772031 1.085406</ows:LowerCorner><ows:UpperCorner>116.858232 1.213162</ows:UpperCorner></ows:WGS84BoundingBox>
+    <ows:Identifier>lereng</ows:Identifier>
+    <Style isDefault="true"><ows:Identifier>default</ows:Identifier></Style>
+    <Format>image/png</Format>
+    <TileMatrixSetLink><TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      <TileMatrixSetLimits>
+        <TileMatrixLimits><TileMatrix>11</TileMatrix><MinTileRow>1017</MinTileRow>
+          <MaxTileRow>1017</MaxTileRow><MinTileCol>1688</MinTileCol>
+          <MaxTileCol>1688</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>12</TileMatrix><MinTileRow>2034</MinTileRow>
+          <MaxTileRow>2035</MaxTileRow><MinTileCol>3376</MinTileCol>
+          <MaxTileCol>3377</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>13</TileMatrix><MinTileRow>4068</MinTileRow>
+          <MaxTileRow>4071</MaxTileRow><MinTileCol>6753</MinTileCol>
+          <MaxTileCol>6755</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>14</TileMatrix><MinTileRow>8136</MinTileRow>
+          <MaxTileRow>8142</MaxTileRow><MinTileCol>13506</MinTileCol>
+          <MaxTileCol>13510</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>15</TileMatrix><MinTileRow>16273</MinTileRow>
+          <MaxTileRow>16285</MaxTileRow><MinTileCol>27012</MinTileCol>
+          <MaxTileCol>27020</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>16</TileMatrix><MinTileRow>32547</MinTileRow>
+          <MaxTileRow>32570</MaxTileRow><MinTileCol>54025</MinTileCol>
+          <MaxTileCol>54041</MaxTileCol></TileMatrixLimits>
+        <TileMatrixLimits><TileMatrix>17</TileMatrix><MinTileRow>65094</MinTileRow>
+          <MaxTileRow>65140</MaxTileRow><MinTileCol>108051</MinTileCol>
+          <MaxTileCol>108082</MaxTileCol></TileMatrixLimits>
+      </TileMatrixSetLimits></TileMatrixSetLink>
+    <ResourceURL format="image/png" resourceType="tile" template="https://pckor.github.io/teras-kontur-webmap/tiles/lereng/{TileMatrix}/{TileCol}/{TileRow}.png"/>
+  </Layer>
+  <TileMatrixSet>
+    <ows:Identifier>GoogleMapsCompatible</ows:Identifier>
+    <ows:SupportedCRS>urn:ogc:def:crs:EPSG::3857</ows:SupportedCRS>
+    <TileMatrix><ows:Identifier>11</ows:Identifier><ScaleDenominator>272989.38673277234</ScaleDenominator>
+      <TopLeftCorner>-20037508.3427892 20037508.3427892</TopLeftCorner><TileWidth>256</TileWidth><TileHeight>256</TileHeight>
+      <MatrixWidth>2048</MatrixWidth><MatrixHeight>2048</MatrixHeight></TileMatrix>
+    <TileMatrix><ows:Identifier>12</ows:Identifier><ScaleDenominator>136494.69336638617</ScaleDenominator>
+      <TopLeftCorner>-20037508.3427892 20037508.3427892</TopLeftCorner><TileWidth>256</TileWidth><TileHeight>256</TileHeight>
+      <MatrixWidth>4096</MatrixWidth><MatrixHeight>4096</MatrixHeight></TileMatrix>
+    <TileMatrix><ows:Identifier>13</ows:Identifier><ScaleDenominator>68247.34668319309</ScaleDenominator>
+      <TopLeftCorner>-20037508.3427892 20037508.3427892</TopLeftCorner><TileWidth>256</TileWidth><TileHeight>256</TileHeight>
+      <MatrixWidth>8192</MatrixWidth><MatrixHeight>8192</MatrixHeight></TileMatrix>
+    <TileMatrix><ows:Identifier>14</ows:Identifier><ScaleDenominator>34123.67334159654</ScaleDenominator>
+      <TopLeftCorner>-20037508.3427892 20037508.3427892</TopLeftCorner><TileWidth>256</TileWidth><TileHeight>256</TileHeight>
+      <MatrixWidth>16384</MatrixWidth><MatrixHeight>16384</MatrixHeight></TileMatrix>
+    <TileMatrix><ows:Identifier>15</ows:Identifier><ScaleDenominator>17061.83667079827</ScaleDenominator>
+      <TopLeftCorner>-20037508.3427892 20037508.3427892</TopLeftCorner><TileWidth>256</TileWidth><TileHeight>256</TileHeight>
+      <MatrixWidth>32768</MatrixWidth><MatrixHeight>32768</MatrixHeight></TileMatrix>
+    <TileMatrix><ows:Identifier>16</ows:Identifier><ScaleDenominator>8530.918335399136</ScaleDenominator>
+      <TopLeftCorner>-20037508.3427892 20037508.3427892</TopLeftCorner><TileWidth>256</TileWidth><TileHeight>256</TileHeight>
+      <MatrixWidth>65536</MatrixWidth><MatrixHeight>65536</MatrixHeight></TileMatrix>
+    <TileMatrix><ows:Identifier>17</ows:Identifier><ScaleDenominator>4265.459167699568</ScaleDenominator>
+      <TopLeftCorner>-20037508.3427892 20037508.3427892</TopLeftCorner><TileWidth>256</TileWidth><TileHeight>256</TileHeight>
+      <MatrixWidth>131072</MatrixWidth><MatrixHeight>131072</MatrixHeight></TileMatrix>
+    <TileMatrix><ows:Identifier>18</ows:Identifier><ScaleDenominator>2132.729583849784</ScaleDenominator>
+      <TopLeftCorner>-20037508.3427892 20037508.3427892</TopLeftCorner><TileWidth>256</TileWidth><TileHeight>256</TileHeight>
+      <MatrixWidth>262144</MatrixWidth><MatrixHeight>262144</MatrixHeight></TileMatrix>
+    <TileMatrix><ows:Identifier>19</ows:Identifier><ScaleDenominator>1066.364791924892</ScaleDenominator>
+      <TopLeftCorner>-20037508.3427892 20037508.3427892</TopLeftCorner><TileWidth>256</TileWidth><TileHeight>256</TileHeight>
+      <MatrixWidth>524288</MatrixWidth><MatrixHeight>524288</MatrixHeight></TileMatrix>
+  </TileMatrixSet>
+  </Contents>
+  <ServiceMetadataURL xlink:href="https://pckor.github.io/teras-kontur-webmap/wmts/WMTSCapabilities.xml"/>
+</Capabilities>

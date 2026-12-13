@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>URL layanan QGIS / ArcGIS — Terrace Contour Mechanization</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet"><style>
+body {margin: 0; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2a22; background: #f4f7f5;}
+.pg-h {display: flex; align-items: center; gap: 14px; padding: 10px 18px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.12);
+  position: sticky; top: 0; z-index: 5; flex-wrap: wrap;}
+.pg-h img {height: 46px;} .tk-logo-fb {display: none; height: 46px; padding: 0 12px; align-items: center; border-radius: 12px;
+  background: linear-gradient(135deg, #0b5d3b, #1f8f4e); color: #fff; font: 800 21px/1 "Montserrat", sans-serif; letter-spacing: 1.5px;}
+.pg-t1 {font: 800 21px/1.1 "Montserrat", sans-serif; background: linear-gradient(90deg, #0b5d3b, #1f8f4e 55%, #9a7b16);
+  -webkit-background-clip: text; background-clip: text; color: transparent;}
+.pg-t2 {font: 600 12px "Montserrat", sans-serif; letter-spacing: 1.6px; color: #4d5d53;}
+.pg-h nav {margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap;} .pg-h nav a {color: #0b5d3b; font-weight: 600; text-decoration: none;}
+main {max-width: 980px; margin: 0 auto; padding: 18px 18px 60px; background: #fff; min-height: 80vh;}
+h1 {font: 800 26px/1.25 "Montserrat", sans-serif; color: #0b3d2a;} h2 {font: 700 20px "Montserrat", sans-serif; color: #0b5d3b;
+  border-bottom: 2px solid #e1ece4; padding-bottom: 4px; margin-top: 34px;} h3 {color: #0b5d3b; margin-top: 22px;}
+table {border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; display: block; overflow-x: auto;}
+th, td {border: 1px solid #d5e2d8; padding: 5px 8px; text-align: left; vertical-align: top;} th {background: #eef5f0;}
+code {background: #eef3f0; padding: 1px 4px; border-radius: 4px; font-size: 13px; word-break: break-all;}
+pre {background: #0f241a; color: #d9f2e2; padding: 10px 12px; border-radius: 8px; overflow-x: auto; position: relative;}
+pre code {background: none; color: inherit; padding: 0; word-break: normal;}
+.cp {position: absolute; top: 6px; right: 6px; font-size: 12px; border: 0; border-radius: 4px; padding: 2px 8px; cursor: pointer;
+  background: #1f8f4e; color: #fff;}
+blockquote {margin: 10px 0; padding: 8px 14px; background: #fff8e6; border-left: 4px solid #e0a800;}
+img {max-width: 100%;}
+@media (max-width: 640px) { .pg-h img, .tk-logo-fb {height: 34px;} .pg-t1 {font-size: 15px;} main {padding: 12px;} h1 {font-size: 21px;} }
+</style></head><body>
+<header class="pg-h"><a href="index.html" title="Kembali ke peta"><span class="tk-logo-fb" style="display:inline-flex">DSNG</span></a>
+<div><div class="pg-t1">Terrace Contour Mechanization</div><div class="pg-t2">(KLG &amp; RNA Team)</div></div>
+<nav><a href="index.html">Peta</a><a href="rilis.html">Dokumentasi rilis</a><a href="layanan.html">URL QGIS / ArcGIS</a></nav></header>
+<main><h1 id="url-layanan-peta-untuk-qgis-arcgis-pro-arcmap">URL layanan peta untuk QGIS, ArcGIS Pro &amp; ArcMap</h1>
+<p>Peta ini di-host statis di GitHub Pages. Server statis <strong>tidak bisa</strong> menjalankan WMS/WFS sungguhan (GetMap/GetFeature butuh server peta seperti GeoServer, QGIS Server atau ArcGIS Server). Sebagai gantinya tersedia layanan yang bisa langsung dimasukkan ke QGIS dan ArcGIS:</p>
+<table>
+<thead>
+<tr>
+<th>Kebutuhan</th>
+<th>Pakai</th>
+<th>QGIS</th>
+<th>ArcGIS Pro</th>
+<th>ArcMap 10.x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lihat desain teras, elevasi, kelas lereng (raster, seperti WMS)</td>
+<td><strong>WMTS</strong></td>
+<td>ya</td>
+<td>ya</td>
+<td>ya</td>
+</tr>
+<tr>
+<td>Lihat tile cepat</td>
+<td><strong>XYZ</strong></td>
+<td>ya</td>
+<td>ya (Web tile layer di ArcGIS Online)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Data vektor + atribut (seperti WFS)</td>
+<td><strong>GeoJSON via URL</strong></td>
+<td>ya (streaming)</td>
+<td>unduh</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Data vektor lengkap untuk analisis</td>
+<td><strong>Unduh GPKG / SHP</strong></td>
+<td>ya</td>
+<td>ya</td>
+<td>ya (SHP)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-wmts-pengganti-wms">1. WMTS (pengganti WMS)</h2>
+<pre><code>https://pckor.github.io/teras-kontur-webmap/wmts/WMTSCapabilities.xml
+</code></pre>
+<p>Layer: <code>teras</code> (desain teras: lintasan utama biru, sisip merah, sambungan kuning, batas bukit oranye, aliran D8, titik tanam mulai zoom 16; z13–19), <code>elevasi</code> (DTM LiDAR berwarna + hillshade, z11–17), <code>lereng</code> (slope gradient: 0–14 % Non Terrace, 14–41 % Terrace, &gt; 41 % Conservation Area, z11–17). Sistem koordinat EPSG:3857 (GoogleMapsCompatible).</p>
+<ul>
+<li><strong>QGIS</strong>: Browser → <em>WMS/WMTS</em> → klik kanan <em>New Connection…</em> → isi URL di atas → OK → buka koneksi → seret layer ke peta.</li>
+<li><strong>ArcGIS Pro</strong>: <em>Insert</em> → <em>Connections</em> → <em>Server</em> → <em>New WMTS Server</em> → isi URL → OK → layer muncul di panel <em>Catalog</em> → <em>Servers</em>.</li>
+<li><strong>ArcMap 10.x</strong>: <em>Catalog</em> → <em>GIS Servers</em> → <em>Add WMTS Server</em> → isi URL (versi 1.0.0) → <em>Get Layers</em> → OK → seret layer ke peta.</li>
+</ul>
+<h2 id="2-xyz-tiles">2. XYZ tiles</h2>
+<pre><code>https://pckor.github.io/teras-kontur-webmap/tiles/teras/{z}/{x}/{y}.png
+https://pckor.github.io/teras-kontur-webmap/tiles/elevasi/{z}/{x}/{y}.png
+https://pckor.github.io/teras-kontur-webmap/tiles/lereng/{z}/{x}/{y}.png
+</code></pre>
+<ul>
+<li><strong>QGIS</strong>: Browser → <em>XYZ Tiles</em> → <em>New Connection…</em> → URL di atas, <em>Max zoom</em> 19 (teras) atau 17 (elevasi/lereng).</li>
+</ul>
+<h2 id="3-vektor-pengganti-wfs-geojson-lewat-url">3. Vektor (pengganti WFS) — GeoJSON lewat URL</h2>
+<p>Semua atribut ikut, koordinat WGS84 (EPSG:4326). <strong>QGIS</strong>: <em>Layer</em> → <em>Add Layer</em> → <em>Add Vector Layer…</em> → <em>Source type</em>: <strong>Protocol: HTTP(S)</strong> → <em>URI</em>: salah satu URL di bawah → <em>Add</em>. Data dibaca langsung dari server (tidak perlu unduh manual).</p>
+<h3 id="jb1">JB1</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">Fitur</th>
+<th>URL GeoJSON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lintasan teras (utama &amp; sisip)</td>
+<td style="text-align: right;">3.030</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_lintasan.geojson</code></td>
+</tr>
+<tr>
+<td>Titik tanam</td>
+<td style="text-align: right;">37.133</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_titik_tanam.geojson</code></td>
+</tr>
+<tr>
+<td>Batas bukit teras</td>
+<td style="text-align: right;">80</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_batas_bukit.geojson</code></td>
+</tr>
+<tr>
+<td>Sambungan celah</td>
+<td style="text-align: right;">40</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_sambungan.geojson</code></td>
+</tr>
+<tr>
+<td>Celah tak tersambung</td>
+<td style="text-align: right;">1.601</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_celah.geojson</code></td>
+</tr>
+<tr>
+<td>Aliran D8 / Strahler</td>
+<td style="text-align: right;">1.734</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_aliran_d8.geojson</code></td>
+</tr>
+<tr>
+<td>Buffer aliran 2 m</td>
+<td style="text-align: right;">53</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_buffer_aliran.geojson</code></td>
+</tr>
+<tr>
+<td>Kontur DTM 0,5 m</td>
+<td style="text-align: right;">3.834</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_kontur.geojson</code></td>
+</tr>
+<tr>
+<td>Buffer kanopi 4,1 m</td>
+<td style="text-align: right;">37.133</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_buffer_kanopi.geojson</code></td>
+</tr>
+<tr>
+<td>Titik label Z lintasan</td>
+<td style="text-align: right;">4.101</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_label_lintasan.geojson</code></td>
+</tr>
+<tr>
+<td>Titik label Z kontur</td>
+<td style="text-align: right;">18.182</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/JB1_label_kontur.geojson</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="lj2">LJ2</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">Fitur</th>
+<th>URL GeoJSON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lintasan teras (utama &amp; sisip)</td>
+<td style="text-align: right;">646</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_lintasan.geojson</code></td>
+</tr>
+<tr>
+<td>Titik tanam</td>
+<td style="text-align: right;">6.328</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_titik_tanam.geojson</code></td>
+</tr>
+<tr>
+<td>Batas bukit teras</td>
+<td style="text-align: right;">28</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_batas_bukit.geojson</code></td>
+</tr>
+<tr>
+<td>Sambungan celah</td>
+<td style="text-align: right;">6</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_sambungan.geojson</code></td>
+</tr>
+<tr>
+<td>Celah tak tersambung</td>
+<td style="text-align: right;">275</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_celah.geojson</code></td>
+</tr>
+<tr>
+<td>Aliran D8 / Strahler</td>
+<td style="text-align: right;">1.089</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_aliran_d8.geojson</code></td>
+</tr>
+<tr>
+<td>Buffer aliran 2 m</td>
+<td style="text-align: right;">28</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_buffer_aliran.geojson</code></td>
+</tr>
+<tr>
+<td>Kontur DTM 0,5 m</td>
+<td style="text-align: right;">1.637</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_kontur.geojson</code></td>
+</tr>
+<tr>
+<td>Buffer kanopi 4,1 m</td>
+<td style="text-align: right;">6.328</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_buffer_kanopi.geojson</code></td>
+</tr>
+<tr>
+<td>Titik label Z lintasan</td>
+<td style="text-align: right;">843</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_label_lintasan.geojson</code></td>
+</tr>
+<tr>
+<td>Titik label Z kontur</td>
+<td style="text-align: right;">5.935</td>
+<td><code>https://pckor.github.io/teras-kontur-webmap/data/LJ2_label_kontur.geojson</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-unduh-arcmap-arcgis-pro-qgis">4. Unduh (ArcMap, ArcGIS Pro, QGIS)</h2>
+<p>Koordinat asli <strong>UTM zona 50N (EPSG:32650)</strong>. GPKG berisi semua layer dalam satu berkas (ArcGIS Pro &amp; QGIS). Shapefile untuk ArcMap; nama kolom dipendekkan ke 10 karakter (daftar di <code>kolom_shp.csv</code>). Buffer kanopi tidak disertakan: buat dengan <em>Buffer</em> 4,1 m dari layer titik tanam.</p>
+<table>
+<thead>
+<tr>
+<th>Berkas</th>
+<th style="text-align: right;">Ukuran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="unduh/JB1_teras_kontur_gpkg.zip">JB1_teras_kontur_gpkg.zip</a></td>
+<td style="text-align: right;">35,4 MB</td>
+</tr>
+<tr>
+<td><a href="unduh/JB1_teras_kontur_shp.zip">JB1_teras_kontur_shp.zip</a></td>
+<td style="text-align: right;">35,0 MB</td>
+</tr>
+<tr>
+<td><a href="unduh/LJ2_teras_kontur_gpkg.zip">LJ2_teras_kontur_gpkg.zip</a></td>
+<td style="text-align: right;">8,5 MB</td>
+</tr>
+<tr>
+<td><a href="unduh/LJ2_teras_kontur_shp.zip">LJ2_teras_kontur_shp.zip</a></td>
+<td style="text-align: right;">8,4 MB</td>
+</tr>
+</tbody>
+</table>
+<p>Isi: lintasan, segmen, jalur tanam, titik tanam, batas bukit teras, sambungan celah, aliran D8, buffer aliran, zona lereng, kontur DTM 0,5 m, celah tak tersambung.</p>
+<h2 id="5-bila-perlu-wmswfs-sungguhan">5. Bila perlu WMS/WFS sungguhan</h2>
+<p>Pasang GeoServer atau QGIS Server di server kantor, muat berkas GPKG di atas, lalu terbitkan sebagai WMS/WFS. GitHub Pages hanya menyajikan berkas statis, jadi tidak bisa menjalankan permintaan GetMap/GetFeature.</p></main>
+<script>document.querySelectorAll("pre").forEach(function(p){var b=document.createElement("button");b.className="cp";
+b.textContent="Salin";b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/Salin$/,"").trim());
+b.textContent="Tersalin";setTimeout(function(){b.textContent="Salin"},1500)};p.appendChild(b)});</script>
+</body></html>
