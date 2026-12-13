@@ -368,13 +368,15 @@
       ruler: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M3 17 17 3l4 4L7 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2" stroke="currentColor" stroke-width="1.6"/></svg>',
       search: '<svg viewBox="0 0 24 24" width="19" height="19"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
       print: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+      loc: '<svg viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
       select: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M5 3l12 8-5.2 1.1L15 19l-2.4 1-3.2-6.9L5 17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 1.6"/></svg>',
       edit: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><rect x="2.5" y="18.5" width="3.5" height="3.5" fill="currentColor"/><rect x="17.5" y="2.5" width="3.5" height="3.5" fill="currentColor"/></svg>',
       cube: '<svg viewBox="0 0 24 24" width="19" height="19"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
     };
     var TB = L.Control.extend({options: {position: "topleft"}, onAdd: function () {
       var bar = el("div", "leaflet-bar tk-tb"); stop(bar);
-      [["ruler", "Ukur jarak, luas, titik koordinat", function () { toggleMeasure(); }],
+      [["loc", "Lokasi saya (GPS): titik biru, akurasi, ikuti posisi, blok & lintasan terdekat", function () { toggleGeo(); }],
+       ["ruler", "Ukur jarak, luas, titik koordinat", function () { toggleMeasure(); }],
        ["search", "Cari BLOK (zoom ke blok)", function () { toggleFind(); }],
        ["print", "Cetak peta (layout kertas, skala, legenda)", function () { openPrint(); }],
        ["cube", "Tampilan 3D / 2D (DTM + semua data)", function () { open3d(); }],
@@ -1015,6 +1017,113 @@
     function openEdit(mode) { edLoad().then(function (E) { E.open(mode); }).catch(function (e) { alert("Modul edit gagal dimuat: " + e.message); console.error(e); }); }
     TKX.openEdit = openEdit; TKX.editModule = edLoad; TKX.tbOn = tbOn;
     try { if (LS && LS.getItem("tk_edit_v1")) edLoad().then(function (E) { E.applyStored(); }); } catch (e) {}
+    // ------------------------------------------------------------------ lokasi saya (GPS) — rev 0.6, terutama untuk HP di lapangan
+    // titik biru + lingkaran akurasi, arah (kompas/heading), ikuti posisi; info: koordinat, UTM, Z DTM, blok, batas bukit,
+    // lintasan & pokok terdekat. Butuh https (GitHub Pages) dan izin lokasi browser.
+    var GEO = {watch: null, follow: true, last: null, mk: null, acc: null, card: null, head: null, t: 0, first: true};
+    var geoLy = L.layerGroup();
+    function geoIcon(h) { return L.divIcon({className: "tkg-dot", iconSize: [22, 22], iconAnchor: [11, 11],
+      html: '<span class="tkg-h" style="display:' + (h === null || h === undefined || isNaN(h) ? "none" : "block") + ';transform:rotate(' + (h || 0) + 'deg)"></span><span class="tkg-c"></span>'}); }
+    function geoCard() {
+      if (GEO.card) return GEO.card;
+      var c = GEO.card = el("div", "tk-card tkg"); stop(c);
+      c.innerHTML = '<div class="tkc-h"><span>' + SVG.loc + '</span><b>Lokasi saya</b><button type="button" class="tkc-x" title="Matikan lokasi">×</button></div>' +
+        '<div class="tkg-st">Mencari sinyal GPS…</div><div class="tkg-i"></div>' +
+        '<div class="tkm-act"><button type="button" class="tkg-f">Ikuti posisi</button><button type="button" class="tkg-z">Ke lokasi saya</button>' +
+        '<button type="button" class="tkg-m">Simpan titik</button></div>';
+      map.getContainer().appendChild(c); TKX.draggable(c, c.querySelector(".tkc-h"));
+      c.querySelector(".tkc-x").onclick = function () { geoStop(); };
+      c.querySelector(".tkg-f").onclick = function () { GEO.follow = !GEO.follow; geoUI(); if (GEO.follow && GEO.last) geoCenter(GEO.last.ll, undefined, true); };
+      c.querySelector(".tkg-z").onclick = function () { if (GEO.last) { GEO.follow = true; geoUI(); geoCenter(GEO.last.ll, Math.max(map.getZoom(), 17)); } };
+      c.querySelector(".tkg-m").onclick = function () { if (GEO.last) { TKX.addMeas("point", [GEO.last.ll.slice()]); c.querySelector(".tkg-st").textContent = "Titik disimpan ke hasil ukur (alat Ukur)."; } };
+      return c; }
+    // pusatkan ke posisi; di HP (kartu di bawah) posisi diletakkan di ~30 % dari atas agar tidak tertutup kartu
+    function geoY() { return TK.isSmall() && GEO.card && GEO.card.classList.contains("show") ? 0.3 : 0.5; }
+    function geoCenter(ll, z, anim) { if (z !== undefined) map.setView(ll, z, {animate: false}); var s = map.getSize(), fy = geoY();
+      var p = map.latLngToContainerPoint(ll), c = map.containerPointToLatLng([s.x / 2 + (p.x - s.x / 2), p.y + s.y * (0.5 - fy)]);
+      map.panTo(c, {animate: !!anim}); }
+    TKX.geoY = geoY;
+    function geoUI() { if (!GEO.card) return; var b = GEO.card.querySelector(".tkg-f"); b.classList.toggle("on", GEO.follow); b.textContent = GEO.follow ? "Ikuti posisi: ON" : "Ikuti posisi: OFF"; }
+    // atribut di lokasi: blok, batas, lintasan & pokok terdekat (dari data yang sudah/akan dimuat)
+    var geoData = null;
+    function geoLoad() { if (geoData) return geoData;
+      geoData = Promise.all(CFG.sites.map(function (s) { return Promise.all(["blok", "batas_bukit", "lintasan", "titik_tanam"].map(function (f) {
+        return (s.blokFields || f !== "blok") ? TK.load(s.id, f).catch(function () { return {features: []}; }) : Promise.resolve({features: []}); }))
+        .then(function (a) { return {site: s.id, blok: a[0], batas: a[1], lin: a[2], titik: a[3]}; }); }));
+      return geoData; }
+    function ringsOf(g) { return g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []; }
+    function inPolyLL(lat, lon, g) { return ringsOf(g).some(function (pl) { var c = false; pl.forEach(function (r) { for (var i = 0, j = r.length - 1; i < r.length; j = i++) {
+      if ((r[i][1] > lat) !== (r[j][1] > lat) && lon < (r[j][0] - r[i][0]) * (lat - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; } }); return c; }); }
+    function geoInfo(ll) {
+      var u = utm(ll[0], ll[1], 50), d = 0.0015;  // ~170 m
+      return geoLoad().then(function (S) { var r = {blok: null, batas: null, lin: null, palm: null};
+        S.forEach(function (s) {
+          s.blok.features.forEach(function (f) { if (!r.blok && inPolyLL(ll[0], ll[1], f.geometry)) r.blok = {site: s.site, p: f.properties}; });
+          s.batas.features.forEach(function (f) { if (!r.batas && inPolyLL(ll[0], ll[1], f.geometry)) r.batas = {site: s.site, p: f.properties}; });
+          s.lin.features.forEach(function (f) { var g = f.geometry, ls = g.type === "LineString" ? [g.coordinates] : g.type === "MultiLineString" ? g.coordinates : [];
+            ls.forEach(function (l) { for (var i = 1; i < l.length; i++) { var a = l[i - 1], b = l[i];
+              if (Math.min(a[1], b[1]) > ll[0] + d || Math.max(a[1], b[1]) < ll[0] - d || Math.min(a[0], b[0]) > ll[1] + d || Math.max(a[0], b[0]) < ll[1] - d) continue;
+              var A = utm(a[1], a[0], 50), B = utm(b[1], b[0], 50), dx = B.E - A.E, dy = B.N - A.N, l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((u.E - A.E) * dx + (u.N - A.N) * dy) / l2)) : 0;
+              var dd = Math.hypot(u.E - A.E - t * dx, u.N - A.N - t * dy); if (!r.lin || dd < r.lin.d) r.lin = {site: s.site, p: f.properties, d: dd}; } }); });
+          s.titik.features.forEach(function (f) { var c = f.geometry.coordinates; if (Math.abs(c[1] - ll[0]) > d || Math.abs(c[0] - ll[1]) > d) return;
+            var P = utm(c[1], c[0], 50), dd = Math.hypot(P.E - u.E, P.N - u.N); if (!r.palm || dd < r.palm.d) r.palm = {site: s.site, p: f.properties, d: dd, E: P.E, N: P.N}; }); });
+        return r; }); }
+    function geoRender(pos) {
+      var c = geoCard(), ll = pos.ll, u = utm(ll[0], ll[1], 50), now = Date.now();
+      c.querySelector(".tkg-st").innerHTML = "Akurasi ± " + fmt(pos.acc, 0) + " m" + (pos.acc > 30 ? ' <span class="tkg-w">(lemah — tunggu / ke tempat terbuka)</span>' : "") +
+        (pos.heading !== null && !isNaN(pos.heading) ? " · arah " + fmt(pos.heading, 0) + "°" : "") + (pos.speed ? " · " + fmt(pos.speed * 3.6, 1) + " km/j" : "");
+      if (now - GEO.t < 900 && !pos.force) return; GEO.t = now;
+      var coord = "<tr><td>Lat, Lon</td><td>" + ll[0].toFixed(7) + ", " + ll[1].toFixed(7) + "</td></tr>" +
+        "<tr><td>DMS</td><td>" + dms(ll[0], "LU", "LS") + "<br>" + dms(ll[1], "BT", "BB") + "</td></tr>" +
+        "<tr><td>UTM 50N</td><td>E " + fmt(u.E, 1) + "<br>N " + fmt(u.N, 1) + "</td></tr>";
+      var site = TKX.siteAt(u.E, u.N), zP = site ? TKX.dem(site).then(function (g) { return g.z(u.E, u.N); }, function () { return NaN; }) : Promise.resolve(NaN);
+      Promise.all([zP, geoInfo(ll)]).then(function (a) { var z = a[0], r = a[1], h = "<table class='tkm-t'>";
+        var zr = "<tr><td>Z DTM</td><td>" + (isFinite(z) ? fmt(z, 2) + " m" : "di luar DTM") + (pos.alt !== null && pos.alt !== undefined ? "<br><small>GPS " + fmt(pos.alt, 1) + " m</small>" : "") + "</td></tr>";
+        h += "<tr><td>Blok</td><td>" + (r.blok ? esc(r.site || r.blok.site) + " " + esc(r.blok.p.BLOK || "") + (r.blok.p.AFDELING ? " · " + esc(r.blok.p.AFDELING) : "") : "—") + "</td></tr>";
+        h += "<tr><td>Batas bukit teras</td><td>" + (r.batas ? esc(r.batas.site) + " no. " + esc(r.batas.p.batas_id) + " (" + fmt(r.batas.p.luas_ha, 2) + " ha)" : "di luar") + "</td></tr>";
+        h += "<tr><td>Lintasan terdekat</td><td>" + (r.lin ? esc(r.lin.p.kode) + " (" + esc(r.lin.p.jenis) + ", Z " + fmt(r.lin.p.elev_acuan, 2) + " m) · " + fmt(r.lin.d, 1) + " m" : "> 150 m") + "</td></tr>";
+        h += "<tr><td>Pokok terdekat</td><td>" + (r.palm ? esc(r.palm.p.kode) + " no. " + esc(r.palm.p.no_pokok) + " · " + fmt(r.palm.d, 1) + " m " + arah(u, r.palm) : "> 150 m") + "</td></tr>" + zr + "</table>";
+        var op = c.querySelector(".tkg-co"); op = op ? op.open : !TK.isSmall();
+        h += "<details class='tkg-co'" + (op ? " open" : "") + "><summary>Koordinat (DD, DMS, UTM 50N)</summary><table class='tkm-t'>" + coord + "</table></details>";
+        c.querySelector(".tkg-i").innerHTML = h; TKX.geoLast = {ll: ll, acc: pos.acc, z: z, info: r}; }); }
+    function arah(u, p) { var a = (Math.atan2(p.E - u.E, p.N - u.N) * 180 / Math.PI + 360) % 360, n = ["U", "TL", "T", "TG", "S", "BD", "B", "BL"];
+      return "ke " + n[Math.round(a / 45) % 8] + " (" + fmt(a, 0) + "°)"; }
+    function geoPos(p) {
+      var pos = {ll: [p.coords.latitude, p.coords.longitude], acc: p.coords.accuracy || 0, alt: p.coords.altitude, speed: p.coords.speed,
+        heading: p.coords.heading !== null && p.coords.heading !== undefined && !isNaN(p.coords.heading) ? p.coords.heading : (GEO.head !== null ? GEO.head : null)};
+      GEO.last = pos;
+      if (!GEO.mk) { GEO.acc = L.circle(pos.ll, {radius: pos.acc, pane: "tk_meas", color: "#1a73e8", weight: 1, fillColor: "#1a73e8", fillOpacity: 0.12, interactive: false}).addTo(geoLy);
+        GEO.mk = L.marker(pos.ll, {pane: "tk_meas", icon: geoIcon(pos.heading), interactive: false, keyboard: false}).addTo(geoLy); }
+      else { GEO.mk.setLatLng(pos.ll); GEO.acc.setLatLng(pos.ll).setRadius(pos.acc); geoHead(pos.heading); }
+      if (GEO.first) { GEO.first = false; geoCenter(pos.ll, Math.max(map.getZoom(), 17)); }
+      else if (GEO.follow) { var pt = map.latLngToContainerPoint(pos.ll), sz = map.getSize(), fy = geoY();
+        if (pt.x < sz.x * 0.25 || pt.x > sz.x * 0.75 || pt.y < sz.y * (fy - 0.2) || pt.y > sz.y * (fy + 0.2)) geoCenter(pos.ll, undefined, true); }
+      geoRender(pos); }
+    function geoHead(h) { if (!GEO.mk) return; var e = GEO.mk.getElement && GEO.mk.getElement(); var s = e && e.querySelector(".tkg-h"); if (!s) return;
+      if (h === null || h === undefined || isNaN(h)) { s.style.display = "none"; return; } s.style.display = "block"; s.style.transform = "rotate(" + h + "deg)"; }
+    function geoErr(e) { var c = geoCard(); c.classList.add("show");
+      c.querySelector(".tkg-st").innerHTML = '<span class="tkg-w">' + (e.code === 1 ? "Izin lokasi ditolak. Aktifkan izin Lokasi untuk situs ini di pengaturan browser/HP, lalu tekan tombol lokasi lagi." :
+        e.code === 3 ? "Waktu tunggu GPS habis — mencoba lagi…" : "Lokasi tidak tersedia (" + esc(e.message || "GPS mati?") + ").") + "</span>";
+      if (e.code === 1) { if (GEO.watch !== null) navigator.geolocation.clearWatch(GEO.watch); GEO.watch = null; tbOn("loc", false); } }
+    // kompas perangkat (arah hadap) bila GPS tidak memberi heading (diam)
+    function onOri(ev) { var h = ev.webkitCompassHeading !== undefined ? ev.webkitCompassHeading : (ev.absolute && ev.alpha !== null ? (360 - ev.alpha) % 360 : null);
+      if (h === null || isNaN(h)) return; GEO.head = h; if (GEO.last && (GEO.last.heading === null || GEO.last.speed === null || GEO.last.speed < 0.5)) geoHead(h); }
+    function geoStart() {
+      var c = geoCard(); c.classList.add("show"); tbOn("loc", true); geoLy.addTo(map); GEO.first = !GEO.last; GEO.follow = true; geoUI();
+      if (!window.isSecureContext) { geoErr({code: 2, message: "butuh https"}); return; }
+      if (!navigator.geolocation) { geoErr({code: 2, message: "browser tidak mendukung geolokasi"}); return; }
+      try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function")
+        DeviceOrientationEvent.requestPermission().then(function (s) { if (s === "granted") window.addEventListener("deviceorientation", onOri); }).catch(function () {});
+      else { window.addEventListener("deviceorientationabsolute", onOri); window.addEventListener("deviceorientation", onOri); } } catch (e) {}
+      GEO.watch = navigator.geolocation.watchPosition(geoPos, geoErr, {enableHighAccuracy: true, maximumAge: 2000, timeout: 20000});
+      geoLoad(); }
+    function geoStop() { if (GEO.watch !== null) navigator.geolocation.clearWatch(GEO.watch); GEO.watch = null; geoLy.clearLayers(); GEO.mk = GEO.acc = null; GEO.last = null;
+      geoLy.remove(); if (GEO.card) GEO.card.classList.remove("show"); tbOn("loc", false);
+      window.removeEventListener("deviceorientation", onOri); window.removeEventListener("deviceorientationabsolute", onOri); }
+    map.on("dragstart", function () { if (GEO.watch !== null && GEO.follow) { GEO.follow = false; geoUI(); } });
+    TKX.geoStart = geoStart; TKX.geoStop = geoStop; TKX.geo = GEO;
+    function toggleGeo() { if (GEO.watch !== null || (GEO.card && GEO.card.classList.contains("show"))) geoStop(); else geoStart(); }
+
     TKX.open3d = open3d; TKX.view3d = function () { return v3; }; TKX.on3dClose = function () { tbOn("cube", false); };
     TKX.ready = true;
     document.dispatchEvent(new Event("tkx-ready"));

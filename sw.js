@@ -1,5 +1,5 @@
 // Service worker peta web (rev 0.5): tile & data berversi (?v=) disimpan di cache -> buka ulang & geser peta lebih cepat.
-const V = "0.5", CACHE = "tk-" + V, BASE = "tk-base-" + V, MAXB = 4000;
+const V = "0.6", CACHE = "tk-" + V, BASE = "tk-base-" + V, MAXB = 4000;
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== BASE).map(k => caches.delete(k))))
   .then(() => self.clients.claim())));
